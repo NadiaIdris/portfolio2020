@@ -1,0 +1,64 @@
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* Typography */
+    --font-sans: "Gilroy", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --letter-spacing: 1px;
+
+    /* Layout */
+    --max-app-width: 1435px;
+    --reading-width: 800px;
+    --app-bar-height: 64px;
+    --page-padding: clamp(16px, 2.5vw, 31px);
+    --content-gutter: max(var(--page-padding), calc((100% - var(--max-app-width)) / 2 + var(--page-padding)));
+    --space-home-section: 35px;
+    --space-project-section: 42px;
+    --border-radius: 15px;
+    --carousel-btn-size: 46px;
+    --hover-transition: 0.15s;
+
+    /* Adaptive Light / Dark Colors */
+    --color-bg: light-dark(#ffffff, #1b1c1e);
+    --color-text: light-dark(rgba(23, 27, 34, 0.9), rgba(231, 237, 243, 0.78));
+    --color-text-strong: light-dark(rgba(23, 27, 34, 0.9), rgba(231, 237, 243, 0.92));
+    --color-muted: light-dark(#717171, #9aa0a6);
+    --color-border: light-dark(rgba(143, 149, 150, 0.3), #303030);
+    --color-badge-border: rgba(143, 149, 150, 0.3);
+
+    --color-dropdown-bg: light-dark(#ffffff, #0b0e12);
+    --color-dropdown-hover: light-dark(#f7f7f7, rgba(31, 31, 31, 0.7));
+    --color-dropdown-selected: light-dark(#efefef, rgba(0, 0, 0, 0.5));
+    --color-dropdown-selected-text: light-dark(rgba(23, 27, 34, 0.9), rgba(238, 204, 17, 0.9));
+    --color-dropdown-shadow: light-dark(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.35));
+
+    --color-yellow: rgba(238, 204, 17, 0.9);
+    --color-yellow-solid: #eecc11;
+    --color-yellow-lighter: #fcdb26;
+    --color-yellow-faded: #726419;
+    --color-green: light-dark(#067b11, #4ade80);
+    --color-btn-text: #303030;
+    --color-highlight-text: #1b1c1e;
+
+    --color-social-icon: light-dark(#303030, #cfcfcf);
+    --color-carousel-btn-bg: #efefef;
+    --color-carousel-btn-hover: #ffffff;
+    --color-modal-btn-bg: #efefef;
+    --color-modal-btn-hover: #eecc11;
+    --color-code-bg: light-dark(rgba(228, 230, 232, 0.76), rgba(255, 255, 255, 0.12));
+    --color-code-text: light-dark(#1b1c1e, #f1f5f9);
+    --color-hero-grad-start: light-dark(#5c2309, #f7ecc2);
+    --color-hero-grad-end: light-dark(#b84b0e, #edd354);
+    --color-image-vignette: light-dark(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.35));
+    --shadow-button: 0 2px 4px 0 rgba(0, 0, 0, 0.25);
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+}

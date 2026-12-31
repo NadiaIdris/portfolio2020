@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Web app design for the most famous recording studio in the world.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-px7YA4T0ffmqOFQ86uHJKepYqOgzmrbhMy7bSt13UG8='; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Nadia Idris - Abbey Road Studios</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <link rel="preload" href="/assets/fonts/gilroy-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script>(()=>{try{const d=document.documentElement;const t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t;if(!sessionStorage.getItem("logoAnimated")){d.dataset.logoIntro="1";sessionStorage.setItem("logoAnimated","1");}}catch{}})();</script>
+  <script type="module" src="/assets/scripts/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" id="app-bar">
+  <div class="site-header-inner">
+    <a href="/" class="logo-link" aria-label="Nadia Idris home page" title="Nadia Idris home page">
+      <svg class="logo logo-light" width="40" height="22" viewBox="215 130 442 240" aria-hidden="true" focusable="false">
+        <path class="logo-light-n" d="M 215 130 L 312 130 L 410 238 L 410 370 L 312 272 L 312 370 L 215 370 Z" />
+        <rect class="logo-light-yellow" x="410" y="130" width="97" height="240" />
+        <circle class="logo-light-yellow logo-dot logo-light-dot" cx="0" cy="0" r="48" />
+      </svg>
+      <svg class="logo logo-dark" width="40" height="22" viewBox="190 140 500 280" aria-hidden="true" focusable="false">
+        <polygon class="logo-dark-shape" points="190,140 300,140 415,295 415,140 525,140 525,420 415,420 300,265 300,420 190,420" />
+        <circle class="logo-dark-shape logo-dot logo-dark-dot" cx="0" cy="0" r="55" />
+      </svg>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/" class="nav-link">Home</a>
+
+      <div class="nav-dropdown-wrapper">
+        <button
+          type="button"
+          class="nav-link nav-trigger nav-trigger-code"
+          popovertarget="code-dropdown"
+          aria-haspopup="menu"
+        >Code<svg class="nav-chevron" width="10" height="10" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-chevron-down"></use></svg></button>
+        <div id="code-dropdown" popover class="nav-popover nav-popover-code">
+          <div class="nav-popover-arrow" aria-hidden="true"></div>
+          <div class="dropdown code-dropdown-width">
+            <a href="/projects/students-app/" class="dropdown-item">
+        <span class="dropdown-label">Students App</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="React" focusable="false"><use href="/assets/icons/sprite.svg#badge-react"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="TypeScript" focusable="false"><use href="/assets/icons/sprite.svg#badge-ts"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="Node.js" focusable="false"><use href="/assets/icons/sprite.svg#badge-node"></use></svg></span>
+      </a>
+<a href="/projects/spreadsheet-prototype/" class="dropdown-item">
+        <span class="dropdown-label">Spreadsheet Prototype App</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="React" focusable="false"><use href="/assets/icons/sprite.svg#badge-react"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="TypeScript" focusable="false"><use href="/assets/icons/sprite.svg#badge-ts"></use></svg></span>
+      </a>
+<a href="/projects/planner-app/" class="dropdown-item">
+        <span class="dropdown-label">Planner App</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="JavaScript" focusable="false"><use href="/assets/icons/sprite.svg#badge-js"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="HTML" focusable="false"><use href="/assets/icons/sprite.svg#badge-html"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="CSS" focusable="false"><use href="/assets/icons/sprite.svg#badge-css"></use></svg></span>
+      </a>
+<a href="/projects/weather-app/" class="dropdown-item">
+        <span class="dropdown-label">Weather App</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="JavaScript" focusable="false"><use href="/assets/icons/sprite.svg#badge-js"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="HTML" focusable="false"><use href="/assets/icons/sprite.svg#badge-html"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="CSS" focusable="false"><use href="/assets/icons/sprite.svg#badge-css"></use></svg></span>
+      </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-dropdown-wrapper">
+        <button
+          type="button"
+          class="nav-link nav-trigger nav-trigger-designs nav-selected"
+          popovertarget="designs-dropdown"
+          aria-haspopup="menu"
+        >Designs<svg class="nav-chevron" width="10" height="10" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-chevron-down"></use></svg></button>
+        <div id="designs-dropdown" popover class="nav-popover nav-popover-designs">
+          <div class="nav-popover-arrow" aria-hidden="true"></div>
+          <div class="dropdown">
+            <a href="/projects/truckx/" class="dropdown-item">
+        <span class="dropdown-label">TruckX</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="iOS" focusable="false"><use href="/assets/icons/sprite.svg#badge-ios"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="Android" focusable="false"><use href="/assets/icons/sprite.svg#badge-android"></use></svg></span>
+      </a>
+<a href="/projects/abbey-road-studios/" class="dropdown-item is-selected" aria-current="page">
+        <span class="dropdown-label">Abbey Road Studios</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="Web" focusable="false"><use href="/assets/icons/sprite.svg#badge-web"></use></svg></span>
+      </a>
+<a href="/projects/uamp/" class="dropdown-item">
+        <span class="dropdown-label">Universal Android Music Player</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="Android" focusable="false"><use href="/assets/icons/sprite.svg#badge-android"></use></svg></span>
+      </a>
+<a href="/projects/inmusik/" class="dropdown-item">
+        <span class="dropdown-label">Inmusik</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="Web" focusable="false"><use href="/assets/icons/sprite.svg#badge-web"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="iOS" focusable="false"><use href="/assets/icons/sprite.svg#badge-ios"></use></svg></span>
+      </a>
+<a href="/projects/wholeworldband/" class="dropdown-item">
+        <span class="dropdown-label">WholeWorldBand</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="Web" focusable="false"><use href="/assets/icons/sprite.svg#badge-web"></use></svg></span>
+      </a>
+          </div>
+        </div>
+      </div>
+
+      <a href="/about/" class="nav-link">About</a>
+    </nav>
+
+    <div class="nav-actions">
+      <theme-toggle>
+        <button
+          type="button"
+          role="switch"
+          aria-checked="false"
+          aria-label="Toggle dark theme"
+          class="theme-switch"
+        >
+          <span class="theme-switch-thumb">
+            <svg class="theme-switch-icon" width="12" height="12" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-moon"></use></svg>
+          </span>
+        </button>
+      </theme-toggle>
+      <a
+        href="https://github.com/NadiaIdris/portfolio2020"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Nadia Idris GitHub page"
+        aria-label="Nadia Idris GitHub repository"
+        class="nav-github-link"
+      >
+        <svg class="github-logo" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-github"></use></svg>
+      </a>
+    </div>
+  </div>
+</header>
+  <main id="main-content">
+    <article class="project-page">
+  <section class="project-header">
+  <h1>Abbey Road Studios</h1>
+  <p class="project-header-description">Web app design for the most famous recording studio in the world.</p>
+  
+  <div class="project-hero-media">
+    <img src="/assets/images/abbey-road-main-2746x1342.webp" alt="Abbey Road Studios" width="2747" height="1342" class="project-hero-img" decoding="async" fetchpriority="high">
+  </div>
+</section>
+  <section class="project-section">
+  <h2>About project</h2>
+  <ul class="dash-list about-project-list">
+    <li><strong>Project duration:</strong> 2015 Jan - Aug (8 months)</li>
+    <li><strong>Platform:</strong> <a href="https://www.abbeyroad.com/" target="_blank" rel="noopener noreferrer" class="platform-link">Web</a></li>
+    <li><strong>Final screens designed:</strong> 101</li>
+  </ul>
+  <ul class="dash-list about-project-role-list">
+    <li><strong>My role:</strong> UX/UI designer, contract work while at Inmusik</li>
+    <li><strong>My direct contribution:</strong> I was the only designer in this project and was directly responsible for delivering all the designs. I redesigned the main Abbey Road Studios website with existing content. I collaborated on creating requirements for new online services like online mixing and online mastering and designed all the high fidelity screens for them.</li>
+  </ul>
+</section>
+  <section class="project-section">
+  <h2>About Abbey Road Studios</h2>
+  <div class="prose">
+    <p>Abbey Road Studios is the most famous recording studio in the world. Popular bands and artists like The Beatles, Adele, Stevie Wonder and many more have recorded in this studio.</p>
+  <p>I was the lead designer in this project creating every design for the public site. The goal of this large project was to redesign the old Abbey Road Studios website and create an easy to navigate single home for all Abbey Road brands (studios, institute, RED, store, crossing cam).</p>
+  <p>Project work also included making it easier to purchase and manage services like online mixing, mastering and create a checkout process for the Abbey Road digital store. The project extended to also designing Abbey Road Studios emails (promotional, welcome and purchase confirmation emails) and also designing an online song competition to promote Abbey Road Studios online mixing and mastering services.</p>
+  </div>
+</section>
+  <section class="project-section gallery-section">
+  <div class="gallery-header">
+    <h2>End result</h2>
+    
+  </div>
+  <scroll-carousel class="carousel gallery-carousel is-web">
+    <button type="button" class="carousel-btn carousel-prev" data-carousel-prev aria-label="Previous screenshot" hidden>
+      <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-left"></use></svg>
+    </button>
+    <div class="carousel-track gallery-track" data-carousel-track>
+      <button type="button" class="gallery-slide-btn is-web" aria-label="View Online mastering page larger">
+      <img src="/assets/images/abbey-road-online-mastering.webp" alt="Online mastering page" width="1421" height="7793" class="gallery-image gallery-image-web zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/abbey-road-online-mastering.webp" data-lightbox-type="image" data-lightbox-group="abbey-road-web-gallery" data-lightbox-index="0">
+    </button>
+      <button type="button" class="gallery-slide-btn is-web" aria-label="View Confirm order page larger">
+      <img src="/assets/images/abbey-road-my-cart-confirm.webp" alt="Confirm order page" width="1421" height="1311" class="gallery-image gallery-image-web zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/abbey-road-my-cart-confirm.webp" data-lightbox-type="image" data-lightbox-group="abbey-road-web-gallery" data-lightbox-index="1">
+    </button>
+      <button type="button" class="gallery-slide-btn is-web" aria-label="View Studio one page larger">
+      <img src="/assets/images/abbey-road-studio-one.webp" alt="Studio one page" width="1421" height="4405" class="gallery-image gallery-image-web zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/abbey-road-studio-one.webp" data-lightbox-type="image" data-lightbox-group="abbey-road-web-gallery" data-lightbox-index="2">
+    </button>
+      <button type="button" class="gallery-slide-btn is-web" aria-label="View Audio products page larger">
+      <img src="/assets/images/abbey-road-audio-products.webp" alt="Audio products page" width="1421" height="2462" class="gallery-image gallery-image-web zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/abbey-road-audio-products.webp" data-lightbox-type="image" data-lightbox-group="abbey-road-web-gallery" data-lightbox-index="3">
+    </button>
+      <button type="button" class="gallery-slide-btn is-web" aria-label="View Engineer page larger">
+      <img src="/assets/images/abbey-road-engineer-page.webp" alt="Engineer page" width="1421" height="5675" class="gallery-image gallery-image-web zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/abbey-road-engineer-page.webp" data-lightbox-type="image" data-lightbox-group="abbey-road-web-gallery" data-lightbox-index="4">
+    </button>
+      <button type="button" class="gallery-slide-btn is-web" aria-label="View Event hire page larger">
+      <img src="/assets/images/abbey-road-event-hire.webp" alt="Event hire page" width="1421" height="6016" class="gallery-image gallery-image-web zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/abbey-road-event-hire.webp" data-lightbox-type="image" data-lightbox-group="abbey-road-web-gallery" data-lightbox-index="5">
+    </button>
+      <button type="button" class="gallery-slide-btn is-web" aria-label="View Crossing cam page larger">
+      <img src="/assets/images/abbey-road-crossing-cam.webp" alt="Crossing cam page" width="1421" height="4352" class="gallery-image gallery-image-web zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/abbey-road-crossing-cam.webp" data-lightbox-type="image" data-lightbox-group="abbey-road-web-gallery" data-lightbox-index="6">
+    </button>
+      <button type="button" class="gallery-slide-btn is-web" aria-label="View Thank you page larger">
+      <img src="/assets/images/abbey-road-thank-you.webp" alt="Thank you page" width="1421" height="1084" class="gallery-image gallery-image-web zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/abbey-road-thank-you.webp" data-lightbox-type="image" data-lightbox-group="abbey-road-web-gallery" data-lightbox-index="7">
+    </button>
+    </div>
+    <button type="button" class="carousel-btn carousel-next" data-carousel-next aria-label="Next screenshot" hidden>
+      <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-right"></use></svg>
+    </button>
+  </scroll-carousel>
+</section>
+  <section class="project-section">
+  <h2>Features</h2>
+  <ul class="dash-list">
+    <li><strong>Online services: </strong>Online services were a new section for the Abbey Road website. I gathered requirements from the Abbey Road team and created user flows, high fidelity screens, and a prototype for online mixing and mastering services.</li>
+    <li><strong>Online mixing and online mastering: </strong>Create an account, upload music, choose your engineer, add extra services, and pay.</li>
+    <li><strong>Audio products: </strong>Buy Abbey Road Studios plugins and sampled instruments from other retailers.</li>
+    <li><strong>Record and mix in Abbey Road Studios: </strong>Browse each of the Abbey Road 6 studio’s tech and equipment, interactive floor plan, videos recorded in each studio, and request to record in the studios.</li>
+    <li><strong>Master in Abbey Road Studios: </strong>Browse AR Studios 6 mastering suites, tech and equipment, and request to record in the mastering suites.</li>
+    <li><strong>Transfer &amp; Archive: </strong>Transfer, preserve, and restore the music catalog from both analog and digital formats.</li>
+    <li><strong>Event hire: </strong>Hire Abbey Road Studios spaces for events.</li>
+    <li><strong>Crossing cam: </strong>Find your crossing cam shot after visiting AR Studios.</li>
+    <li><strong>Online Store: </strong>Buy Abbey Road Studios merch directly from Abbey Road Studios</li>
+    <li><strong>RED: </strong>Abbey Road music startup incubator.</li>
+    <li><strong>My account: </strong>Keep up to date with purchased online mixing and mastering services. Receive messages from sound engineers about your projects.</li>
+    <li><strong>News: </strong>Read AR Studios news.</li>
+    <li><strong>Marketing related designs: </strong>Win Online EP Master Competition user flow. Email designs for merchandise sales, online mixing and mastering sales, and Abbey Road RED newsletter. Ads designs for Abbey Road Studios website</li>
+  </ul>
+</section>
+  <section class="project-section">
+  <h2>Personas</h2>
+  <div class="prose"><p>With the Abbey Road Studios team, I started to identify content from the old website they wanted to keep and the ones they wanted to remove.</p><p>In order to understand what to keep and what to disregard, we created 3 personas who represent existing or future Abbey Road customers. We created a user journey for each one of them to make sure their path was thought through and clear.</p></div>
+  <div class="media-frame">
+    <button type="button" class="media-zoom-btn" aria-label="View Personas larger">
+      <img src="/assets/images/abbey-road-personas-2x.webp" alt="Personas" width="1740" height="348" class="zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/abbey-road-personas-2x.webp" data-lightbox-type="image" data-lightbox-group="abbey-road-personas">
+    </button>
+  </div>
+</section>
+  <section class="project-section">
+  <h2>Requirements</h2>
+  <div class="requirements-grid">
+    <ul class="dash-list">
+      <li>Blend information and internal ads into the experience of customers browsing the website</li>
+      <li>Tell the story of each individual studio (Studio One, Studio Two etc)</li>
+      <li>Create a better user experience for emerging and hobbyist musicians to purchase online products and services</li>
+      <li>Create a new RED incubator program section for music technology start-ups and researchers.</li>
+    </ul>
+    <ul class="dash-list">
+      <li>300k people visit the famous crosswalk outside of the studio where The Beatles album “Abbey Road” cover was shot. Notify and guide people to visit the new souvenir store from the website’s crossing cam page. Integrate crossing cam’s old technology into the new designs.</li>
+    </ul>
+  </div>
+</section>
+  <section class="project-section">
+  <h2>Old website</h2>
+  <div class="prose"><p>Old site’s design had become outdated with the yellow color, old logo, and content layout.</p></div>
+  <div class="media-frame">
+    <button type="button" class="media-zoom-btn" aria-label="View Old website larger">
+      <img src="/assets/images/abbey-road-old-site-2x.webp" alt="Old website" width="1740" height="1072" class="zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/abbey-road-old-site-2x.webp" data-lightbox-type="image" data-lightbox-group="abbey-road-old-website">
+    </button>
+  </div>
+</section>
+  <section class="project-section">
+  <h2>Sitemap</h2>
+  <div class="prose"><p>Based on the user journeys of each persona I led the creation and organization of the sitemap with all the pages that needed to be designed and information that needed to be showcased.</p><p>This sitemap was created by collaborating with the CEO and the head of marketing of Abbey Road Studios and was kept up to date while working on the project.</p></div>
+  <div class="media-frame">
+    <button type="button" class="media-zoom-btn" aria-label="View Sitemap larger">
+      <img src="/assets/images/abbey-road-sitemap-2x.webp" alt="Sitemap" width="1742" height="648" class="zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/abbey-road-sitemap-2x.webp" data-lightbox-type="image" data-lightbox-group="abbey-road-sitemap">
+    </button>
+  </div>
+</section>
+  <section class="project-section">
+  <h2>Typography &amp; color theme</h2>
+  <div class="prose"><p>Abbey Road had just hired a design agency to redesign their logo. I used their style guide and created my own elements inspired to design the website, ads and custom emails.</p></div>
+  <div class="media-frame">
+    <button type="button" class="media-zoom-btn" aria-label="View Typography &amp; color theme larger">
+      <img src="/assets/images/abbey-road-typography-2x.webp" alt="Typography &amp; color theme" width="1106" height="974" class="zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/abbey-road-typography-2x.webp" data-lightbox-type="image" data-lightbox-group="abbey-road-typography">
+    </button>
+  </div>
+</section>
+  <section class="project-section">
+  <h2>Interaction design</h2>
+  <div class="prose"><p>I created the following high fidelity user flows to communicate the new web design to the outsourced development agency.</p></div>
+  <div class="media-frame">
+    <button type="button" class="media-zoom-btn" aria-label="View Abbey Road Studios Interaction design larger">
+      <img src="/assets/images/abbey-road-interaction-design.webp" alt="Abbey Road Studios Interaction design" width="2000" height="1264" class="zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/abbey-road-interaction-design.webp" data-lightbox-type="image" data-lightbox-group="abbey-road-interaction">
+    </button>
+  </div>
+</section>
+</article>
+
+<section class="projects-carousel-section has-top-space">
+  <h2 class="section-heading">More design projects</h2>
+  <scroll-carousel class="carousel projects-carousel is-design">
+    <button type="button" class="carousel-btn carousel-prev" data-carousel-prev aria-label="Previous project" hidden>
+      <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-left"></use></svg>
+    </button>
+    <div class="carousel-track projects-track" data-carousel-track>
+      <a href="/projects/truckx/" class="project-card is-design">
+        <div class="project-card-media">
+          <img src="/assets/images/truckx-708x708.webp" alt="TruckX image" width="708" height="708" class="project-card-img" loading="lazy" decoding="async">
+        </div>
+        <div class="project-card-meta">
+          <h3 class="project-card-title">TruckX</h3>
+          <div class="project-card-footer">
+            <p class="project-card-desc">Electronic logbook and trip planning app for truck drivers.</p>
+            <div class="project-card-badges"><svg class="tech-badge" width="34" height="34" role="img" aria-label="iOS" focusable="false"><use href="/assets/icons/sprite.svg#badge-ios"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="Android" focusable="false"><use href="/assets/icons/sprite.svg#badge-android"></use></svg></div>
+          </div>
+        </div>
+      </a>
+      <a href="/projects/uamp/" class="project-card is-design">
+        <div class="project-card-media">
+          <img src="/assets/images/uamp-708x708.webp" alt="Universal Android Music Player" width="708" height="708" class="project-card-img" loading="lazy" decoding="async">
+        </div>
+        <div class="project-card-meta">
+          <h3 class="project-card-title">Universal Android Music Player</h3>
+          <div class="project-card-footer">
+            <p class="project-card-desc">Sample music app for Android media developers by Google.</p>
+            <div class="project-card-badges"><svg class="tech-badge" width="34" height="34" role="img" aria-label="Android" focusable="false"><use href="/assets/icons/sprite.svg#badge-android"></use></svg></div>
+          </div>
+        </div>
+      </a>
+      <a href="/projects/inmusik/" class="project-card is-design">
+        <div class="project-card-media">
+          <img src="/assets/images/inmusik-708x708.webp" alt="Inmusik" width="708" height="708" class="project-card-img" loading="lazy" decoding="async">
+        </div>
+        <div class="project-card-meta">
+          <h3 class="project-card-title">Inmusik</h3>
+          <div class="project-card-footer">
+            <p class="project-card-desc">Social network for emerging musicians and fans.</p>
+            <div class="project-card-badges"><svg class="tech-badge" width="34" height="34" role="img" aria-label="Web" focusable="false"><use href="/assets/icons/sprite.svg#badge-web"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="iOS" focusable="false"><use href="/assets/icons/sprite.svg#badge-ios"></use></svg></div>
+          </div>
+        </div>
+      </a>
+      <a href="/projects/wholeworldband/" class="project-card is-design">
+        <div class="project-card-media">
+          <img src="/assets/images/wwb-708x708.webp" alt="WholeWorldBand" width="708" height="708" class="project-card-img" loading="lazy" decoding="async">
+        </div>
+        <div class="project-card-meta">
+          <h3 class="project-card-title">WholeWorldBand</h3>
+          <div class="project-card-footer">
+            <p class="project-card-desc">Online recording studio for the whole world.</p>
+            <div class="project-card-badges"><svg class="tech-badge" width="34" height="34" role="img" aria-label="Web" focusable="false"><use href="/assets/icons/sprite.svg#badge-web"></use></svg></div>
+          </div>
+        </div>
+      </a>
+    </div>
+    <button type="button" class="carousel-btn carousel-next" data-carousel-next aria-label="Next project" hidden>
+      <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-right"></use></svg>
+    </button>
+  </scroll-carousel>
+</section>
+  </main>
+  <footer class="site-footer" id="footer">
+  <p>
+    This website was designed and built by Nadia Idris.
+  </p>
+  <p class="footer-colophon">
+    It has zero npm dependencies and runs on plain HTML, modern CSS, and ~3 KB (gzipped) of vanilla JavaScript.
+    <a href="https://github.com/NadiaIdris/portfolio2020" target="_blank" rel="noopener noreferrer">View the source</a>.
+  </p>
+  <p class="footer-copyright">&copy; 2026 Nadia Idris</p>
+  <div class="footer-icons">
+    <a href="https://github.com/NadiaIdris" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="footer-social-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-github"></use></svg></a>
+      <a href="https://medium.com/@NadiaIdris" target="_blank" rel="noopener noreferrer" aria-label="Medium" title="Medium"><svg class="footer-social-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-medium"></use></svg></a>
+      <a href="https://dribbble.com/NadiaIdris" target="_blank" rel="noopener noreferrer" aria-label="Dribbble" title="Dribbble"><svg class="footer-social-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-dribbble"></use></svg></a>
+      <a href="https://www.linkedin.com/in/nadiaidris1/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="footer-social-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-linkedin"></use></svg></a>
+  </div>
+</footer>
+  <contact-pill class="contact-pill" role="region" aria-label="Get in touch">
+  <div class="contact-pill-content" data-pill-content>
+    <div class="contact-pill-inner">
+      <button type="button" class="contact-pill-dismiss" data-pill-collapse aria-label="Minimize contact bar">
+        <svg width="10" height="10" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-close"></use></svg>
+      </button>
+      <div class="contact-pill-main">
+        <span class="contact-pill-prompt">Interested in working together?</span>
+        <span class="contact-pill-email-row">
+          <a href="mailto:nadia@fasterlap.com" class="contact-strip-email">nadia@fasterlap.com</a>
+          <copy-email data-email="nadia@fasterlap.com">
+            <button type="button" class="contact-strip-copy">
+              <span data-copy-label aria-live="polite">Copy</span>
+            </button>
+          </copy-email>
+        </span>
+      </div>
+      <span class="contact-strip-sep" aria-hidden="true">&middot;</span>
+      <a href="https://www.linkedin.com/in/nadiaidris1/" target="_blank" rel="noopener noreferrer" class="contact-strip-btn">
+        <span>View my LinkedIn</span>
+        <svg class="new-window-icon" width="9" height="9" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-new-window"></use></svg>
+      </a>
+      <a href="https://github.com/NadiaIdris" target="_blank" rel="noopener noreferrer" class="contact-strip-btn">
+        <span>View my GitHub</span>
+        <svg class="new-window-icon" width="9" height="9" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-new-window"></use></svg>
+      </a>
+    </div>
+  </div>
+  <button type="button" class="contact-pill-fab" data-pill-expand aria-label="Open contact options" aria-expanded="true" inert>
+    <img src="/assets/icons/crocodile.svg" alt="Open contact options" width="38" height="34" class="contact-pill-wave" decoding="async" aria-hidden="true">
+  </button>
+</contact-pill>
+  <image-lightbox>
+  <dialog id="lightbox-dialog" class="lightbox-dialog" closedby="any" aria-label="Media preview">
+    <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close preview">
+      <svg class="lightbox-close-icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-close"></use></svg>
+    </button>
+    <button type="button" class="lightbox-nav lightbox-prev" data-lightbox-prev aria-label="Previous image" hidden>
+      <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-left"></use></svg>
+    </button>
+    <div class="lightbox-stage" data-lightbox-stage></div>
+    <button type="button" class="lightbox-nav lightbox-next" data-lightbox-next aria-label="Next image" hidden>
+      <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-right"></use></svg>
+    </button>
+  </dialog>
+</image-lightbox>
+</body>
+</html>

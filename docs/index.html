@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Nadia Idris code and design portfolio.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-px7YA4T0ffmqOFQ86uHJKepYqOgzmrbhMy7bSt13UG8='; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Nadia Idris - Home</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <link rel="preload" href="/assets/fonts/gilroy-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script>(()=>{try{const d=document.documentElement;const t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t;if(!sessionStorage.getItem("logoAnimated")){d.dataset.logoIntro="1";sessionStorage.setItem("logoAnimated","1");}}catch{}})();</script>
+  <script type="module" src="/assets/scripts/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" id="app-bar">
+  <div class="site-header-inner">
+    <a href="/" class="logo-link" aria-label="Nadia Idris home page" title="Nadia Idris home page">
+      <svg class="logo logo-light" width="40" height="22" viewBox="215 130 442 240" aria-hidden="true" focusable="false">
+        <path class="logo-light-n" d="M 215 130 L 312 130 L 410 238 L 410 370 L 312 272 L 312 370 L 215 370 Z" />
+        <rect class="logo-light-yellow" x="410" y="130" width="97" height="240" />
+        <circle class="logo-light-yellow logo-dot logo-light-dot" cx="0" cy="0" r="48" />
+      </svg>
+      <svg class="logo logo-dark" width="40" height="22" viewBox="190 140 500 280" aria-hidden="true" focusable="false">
+        <polygon class="logo-dark-shape" points="190,140 300,140 415,295 415,140 525,140 525,420 415,420 300,265 300,420 190,420" />
+        <circle class="logo-dark-shape logo-dot logo-dark-dot" cx="0" cy="0" r="55" />
+      </svg>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/" class="nav-link nav-selected" aria-current="page">Home</a>
+
+      <div class="nav-dropdown-wrapper">
+        <button
+          type="button"
+          class="nav-link nav-trigger nav-trigger-code"
+          popovertarget="code-dropdown"
+          aria-haspopup="menu"
+        >Code<svg class="nav-chevron" width="10" height="10" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-chevron-down"></use></svg></button>
+        <div id="code-dropdown" popover class="nav-popover nav-popover-code">
+          <div class="nav-popover-arrow" aria-hidden="true"></div>
+          <div class="dropdown code-dropdown-width">
+            <a href="/projects/students-app/" class="dropdown-item">
+        <span class="dropdown-label">Students App</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="React" focusable="false"><use href="/assets/icons/sprite.svg#badge-react"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="TypeScript" focusable="false"><use href="/assets/icons/sprite.svg#badge-ts"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="Node.js" focusable="false"><use href="/assets/icons/sprite.svg#badge-node"></use></svg></span>
+      </a>
+<a href="/projects/spreadsheet-prototype/" class="dropdown-item">
+        <span class="dropdown-label">Spreadsheet Prototype App</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="React" focusable="false"><use href="/assets/icons/sprite.svg#badge-react"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="TypeScript" focusable="false"><use href="/assets/icons/sprite.svg#badge-ts"></use></svg></span>
+      </a>
+<a href="/projects/planner-app/" class="dropdown-item">
+        <span class="dropdown-label">Planner App</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="JavaScript" focusable="false"><use href="/assets/icons/sprite.svg#badge-js"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="HTML" focusable="false"><use href="/assets/icons/sprite.svg#badge-html"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="CSS" focusable="false"><use href="/assets/icons/sprite.svg#badge-css"></use></svg></span>
+      </a>
+<a href="/projects/weather-app/" class="dropdown-item">
+        <span class="dropdown-label">Weather App</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="JavaScript" focusable="false"><use href="/assets/icons/sprite.svg#badge-js"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="HTML" focusable="false"><use href="/assets/icons/sprite.svg#badge-html"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="CSS" focusable="false"><use href="/assets/icons/sprite.svg#badge-css"></use></svg></span>
+      </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-dropdown-wrapper">
+        <button
+          type="button"
+          class="nav-link nav-trigger nav-trigger-designs"
+          popovertarget="designs-dropdown"
+          aria-haspopup="menu"
+        >Designs<svg class="nav-chevron" width="10" height="10" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-chevron-down"></use></svg></button>
+        <div id="designs-dropdown" popover class="nav-popover nav-popover-designs">
+          <div class="nav-popover-arrow" aria-hidden="true"></div>
+          <div class="dropdown">
+            <a href="/projects/truckx/" class="dropdown-item">
+        <span class="dropdown-label">TruckX</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="iOS" focusable="false"><use href="/assets/icons/sprite.svg#badge-ios"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="Android" focusable="false"><use href="/assets/icons/sprite.svg#badge-android"></use></svg></span>
+      </a>
+<a href="/projects/abbey-road-studios/" class="dropdown-item">
+        <span class="dropdown-label">Abbey Road Studios</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="Web" focusable="false"><use href="/assets/icons/sprite.svg#badge-web"></use></svg></span>
+      </a>
+<a href="/projects/uamp/" class="dropdown-item">
+        <span class="dropdown-label">Universal Android Music Player</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="Android" focusable="false"><use href="/assets/icons/sprite.svg#badge-android"></use></svg></span>
+      </a>
+<a href="/projects/inmusik/" class="dropdown-item">
+        <span class="dropdown-label">Inmusik</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="Web" focusable="false"><use href="/assets/icons/sprite.svg#badge-web"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="iOS" focusable="false"><use href="/assets/icons/sprite.svg#badge-ios"></use></svg></span>
+      </a>
+<a href="/projects/wholeworldband/" class="dropdown-item">
+        <span class="dropdown-label">WholeWorldBand</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="Web" focusable="false"><use href="/assets/icons/sprite.svg#badge-web"></use></svg></span>
+      </a>
+          </div>
+        </div>
+      </div>
+
+      <a href="/about/" class="nav-link">About</a>
+    </nav>
+
+    <div class="nav-actions">
+      <theme-toggle>
+        <button
+          type="button"
+          role="switch"
+          aria-checked="false"
+          aria-label="Toggle dark theme"
+          class="theme-switch"
+        >
+          <span class="theme-switch-thumb">
+            <svg class="theme-switch-icon" width="12" height="12" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-moon"></use></svg>
+          </span>
+        </button>
+      </theme-toggle>
+      <a
+        href="https://github.com/NadiaIdris/portfolio2020"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Nadia Idris GitHub page"
+        aria-label="Nadia Idris GitHub repository"
+        class="nav-github-link"
+      >
+        <svg class="github-logo" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-github"></use></svg>
+      </a>
+    </div>
+  </div>
+</header>
+  <main id="main-content">
+    <section class="hero-banner">
+  <h1 class="hero-title home-hero-title">I build and improve user experiences from the code up</h1>
+  <p class="hero-subtitle">
+    <a href="/about/" class="hero-name">Nadia Idris</a>
+    <span class="hero-sep" aria-hidden="true">&middot;</span>
+    <span>Full stack software engineer &amp; former product designer</span>
+  </p>
+  <div class="hero-actions-mobile-only">
+    <a href="https://www.linkedin.com/in/nadiaidris1/" target="_blank" rel="noopener noreferrer" class="try-app-button">
+  <span>View my LinkedIn profile</span>
+  <svg class="new-window-icon" width="10" height="10" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-new-window"></use></svg>
+</a>
+    <a href="https://github.com/NadiaIdris" target="_blank" rel="noopener noreferrer" class="try-app-button">
+  <span>View my GitHub page</span>
+  <svg class="new-window-icon" width="10" height="10" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-new-window"></use></svg>
+</a>
+  </div>
+</section>
+
+<section class="home-section principles-section">
+  <h2 class="section-heading">How I work</h2>
+  <div class="principles-grid">
+    <article class="principle-card">
+      <h3>UI/UX impact</h3>
+      <p>Having learned product design by building my own startup, I partner with product and design before and during build. To move faster and respect everyone's time, I <strong>ship quick prototypes</strong> so stakeholders can feel the difference firsthand: removing friction-causing modals, improving responsive layouts, modernizing legacy components, and trimming copy and type hierarchy until a page scans effortlessly and its purpose is clear.</p>
+    </article>
+    <article class="principle-card">
+      <h3>Design systems</h3>
+      <p>Pixel accuracy and maintainability usually pull in opposite directions. A well-thought-out design system resolves that conflict, <strong>making accurate, maintainable UI the default</strong>.</p>
+    </article>
+    <article class="principle-card">
+      <h3>Building APIs</h3>
+      <p>I create new APIs and extend existing ones <strong>in Java, owning features end-to-end</strong> from the service layer to the screen.</p>
+    </article>
+    <article class="principle-card">
+      <h3>Performance &amp; reliability</h3>
+      <p>Speed and dependability belong on both sides of the wire. I focus on <strong>both UI and API performance</strong>, backed by unit tests, integration tests, and hands-on API verification in Bruno / Postman.</p>
+    </article>
+    <article class="principle-card">
+      <h3>AI &amp; agentic workflows</h3>
+      <p><strong>LLMs extend engineers; they don't replace them.</strong> I write clean, human-readable code for teammates alongside structured skill files that guide coding agents through repeatable workflows.</p>
+    </article>
+    <article class="principle-card">
+      <h3>Cross-team collaboration</h3>
+      <p>Good work stalls in silence. I communicate early across design, product, engineering, and leadership to <strong>surface blockers fast</strong> and keep the team moving.</p>
+    </article>
+    <article class="principle-card">
+      <h3>What drives me</h3>
+      <p>Working beside sharp people who deeply care about <strong>the person on the other side of the screen</strong>, and who welcome the kind of honest disagreement that leaves the product stronger for it. That is what gets me out of bed excited to build.</p>
+    </article>
+  </div>
+</section>
+<section class="projects-carousel-section">
+  <h2 class="section-heading">Coding projects</h2>
+  <p class="section-subtitle">Older personal projects and prototypes. Most of my recent engineering work is private.</p>
+  <scroll-carousel class="carousel projects-carousel is-coding">
+    <button type="button" class="carousel-btn carousel-prev" data-carousel-prev aria-label="Previous project" hidden>
+      <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-left"></use></svg>
+    </button>
+    <div class="carousel-track projects-track" data-carousel-track>
+      <a href="/projects/students-app/" class="project-card is-coding">
+        <div class="project-card-media">
+          <img src="/assets/images/students-app-882x708.webp" alt="Students App" width="882" height="691" class="project-card-img" decoding="async">
+        </div>
+        <div class="project-card-meta">
+          <h3 class="project-card-title">Students App</h3>
+          <div class="project-card-footer">
+            <p class="project-card-desc">Full stack app to add, delete, and update students. Includes account creation, custom REST APIs, Node.js server, PostgreSQL, etc</p>
+            <div class="project-card-badges"><svg class="tech-badge" width="34" height="34" role="img" aria-label="React" focusable="false"><use href="/assets/icons/sprite.svg#badge-react"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="TypeScript" focusable="false"><use href="/assets/icons/sprite.svg#badge-ts"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="Node.js" focusable="false"><use href="/assets/icons/sprite.svg#badge-node"></use></svg></div>
+          </div>
+        </div>
+      </a>
+      <a href="/projects/spreadsheet-prototype/" class="project-card is-coding">
+        <div class="project-card-media">
+          <img src="/assets/images/spreadsheet-app-882x708.webp" alt="Spreadsheet Prototype App" width="882" height="691" class="project-card-img" decoding="async">
+        </div>
+        <div class="project-card-meta">
+          <h3 class="project-card-title">Spreadsheet Prototype App</h3>
+          <div class="project-card-footer">
+            <p class="project-card-desc">Responsive Spreadsheet Prototype App that allows users to edit cell data, drag and drop cells, and add and delete new rows and columns.</p>
+            <div class="project-card-badges"><svg class="tech-badge" width="34" height="34" role="img" aria-label="React" focusable="false"><use href="/assets/icons/sprite.svg#badge-react"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="TypeScript" focusable="false"><use href="/assets/icons/sprite.svg#badge-ts"></use></svg></div>
+          </div>
+        </div>
+      </a>
+      <a href="/projects/planner-app/" class="project-card is-coding">
+        <div class="project-card-media">
+          <img src="/assets/images/planner-app-882x708.webp" alt="Planner app" width="883" height="691" class="project-card-img" decoding="async">
+        </div>
+        <div class="project-card-meta">
+          <h3 class="project-card-title">Planner App</h3>
+          <div class="project-card-footer">
+            <p class="project-card-desc">Responsive web application to plan, organize, and track tasks.</p>
+            <div class="project-card-badges"><svg class="tech-badge" width="34" height="34" role="img" aria-label="JavaScript" focusable="false"><use href="/assets/icons/sprite.svg#badge-js"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="HTML" focusable="false"><use href="/assets/icons/sprite.svg#badge-html"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="CSS" focusable="false"><use href="/assets/icons/sprite.svg#badge-css"></use></svg></div>
+          </div>
+        </div>
+      </a>
+      <a href="/projects/weather-app/" class="project-card is-coding">
+        <div class="project-card-media">
+          <img src="/assets/images/weather-app-882x708.webp" alt="Weather App" width="882" height="691" class="project-card-img" loading="lazy" decoding="async">
+        </div>
+        <div class="project-card-meta">
+          <h3 class="project-card-title">Weather App</h3>
+          <div class="project-card-footer">
+            <p class="project-card-desc">Weather App that shows both Celsius and Fahrenheit and communicates temperature through color.</p>
+            <div class="project-card-badges"><svg class="tech-badge" width="34" height="34" role="img" aria-label="JavaScript" focusable="false"><use href="/assets/icons/sprite.svg#badge-js"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="HTML" focusable="false"><use href="/assets/icons/sprite.svg#badge-html"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="CSS" focusable="false"><use href="/assets/icons/sprite.svg#badge-css"></use></svg></div>
+          </div>
+        </div>
+      </a>
+    </div>
+    <button type="button" class="carousel-btn carousel-next" data-carousel-next aria-label="Next project" hidden>
+      <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-right"></use></svg>
+    </button>
+  </scroll-carousel>
+</section>
+<section class="projects-carousel-section">
+  <h2 class="section-heading">Design projects</h2>
+  <p class="section-subtitle">Real products I designed for clients and startups.</p>
+  <scroll-carousel class="carousel projects-carousel is-design">
+    <button type="button" class="carousel-btn carousel-prev" data-carousel-prev aria-label="Previous project" hidden>
+      <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-left"></use></svg>
+    </button>
+    <div class="carousel-track projects-track" data-carousel-track>
+      <a href="/projects/truckx/" class="project-card is-design">
+        <div class="project-card-media">
+          <img src="/assets/images/truckx-708x708.webp" alt="TruckX image" width="708" height="708" class="project-card-img" loading="lazy" decoding="async">
+        </div>
+        <div class="project-card-meta">
+          <h3 class="project-card-title">TruckX</h3>
+          <div class="project-card-footer">
+            <p class="project-card-desc">Electronic logbook and trip planning app for truck drivers.</p>
+            <div class="project-card-badges"><svg class="tech-badge" width="34" height="34" role="img" aria-label="iOS" focusable="false"><use href="/assets/icons/sprite.svg#badge-ios"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="Android" focusable="false"><use href="/assets/icons/sprite.svg#badge-android"></use></svg></div>
+          </div>
+        </div>
+      </a>
+      <a href="/projects/abbey-road-studios/" class="project-card is-design">
+        <div class="project-card-media">
+          <img src="/assets/images/abbey-road-studios-708x708.webp" alt="Abbey Road Studios image" width="708" height="708" class="project-card-img" loading="lazy" decoding="async">
+        </div>
+        <div class="project-card-meta">
+          <h3 class="project-card-title">Abbey Road Studios</h3>
+          <div class="project-card-footer">
+            <p class="project-card-desc">Web app design for the most famous recording studio in the world.</p>
+            <div class="project-card-badges"><svg class="tech-badge" width="34" height="34" role="img" aria-label="Web" focusable="false"><use href="/assets/icons/sprite.svg#badge-web"></use></svg></div>
+          </div>
+        </div>
+      </a>
+      <a href="/projects/uamp/" class="project-card is-design">
+        <div class="project-card-media">
+          <img src="/assets/images/uamp-708x708.webp" alt="Universal Android Music Player" width="708" height="708" class="project-card-img" loading="lazy" decoding="async">
+        </div>
+        <div class="project-card-meta">
+          <h3 class="project-card-title">Universal Android Music Player</h3>
+          <div class="project-card-footer">
+            <p class="project-card-desc">Sample music app for Android media developers by Google.</p>
+            <div class="project-card-badges"><svg class="tech-badge" width="34" height="34" role="img" aria-label="Android" focusable="false"><use href="/assets/icons/sprite.svg#badge-android"></use></svg></div>
+          </div>
+        </div>
+      </a>
+      <a href="/projects/inmusik/" class="project-card is-design">
+        <div class="project-card-media">
+          <img src="/assets/images/inmusik-708x708.webp" alt="Inmusik" width="708" height="708" class="project-card-img" loading="lazy" decoding="async">
+        </div>
+        <div class="project-card-meta">
+          <h3 class="project-card-title">Inmusik</h3>
+          <div class="project-card-footer">
+            <p class="project-card-desc">Social network for emerging musicians and fans.</p>
+            <div class="project-card-badges"><svg class="tech-badge" width="34" height="34" role="img" aria-label="Web" focusable="false"><use href="/assets/icons/sprite.svg#badge-web"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="iOS" focusable="false"><use href="/assets/icons/sprite.svg#badge-ios"></use></svg></div>
+          </div>
+        </div>
+      </a>
+      <a href="/projects/wholeworldband/" class="project-card is-design">
+        <div class="project-card-media">
+          <img src="/assets/images/wwb-708x708.webp" alt="WholeWorldBand" width="708" height="708" class="project-card-img" loading="lazy" decoding="async">
+        </div>
+        <div class="project-card-meta">
+          <h3 class="project-card-title">WholeWorldBand</h3>
+          <div class="project-card-footer">
+            <p class="project-card-desc">Online recording studio for the whole world.</p>
+            <div class="project-card-badges"><svg class="tech-badge" width="34" height="34" role="img" aria-label="Web" focusable="false"><use href="/assets/icons/sprite.svg#badge-web"></use></svg></div>
+          </div>
+        </div>
+      </a>
+    </div>
+    <button type="button" class="carousel-btn carousel-next" data-carousel-next aria-label="Next project" hidden>
+      <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-right"></use></svg>
+    </button>
+  </scroll-carousel>
+</section>
+<section class="testimonials-section">
+  <h2 class="section-heading">Testimonials</h2>
+  <div class="testimonials-grid">
+    <article class="testimonial-card">
+      <div class="testimonial-author">
+        <h3>Isabel Garvey</h3>
+        <p class="testimonial-role">CEO of Abbey Road Studios</p>
+      </div>
+      <div class="testimonial-body">
+        <p class="testimonial-lead">“Nadia&#39;s work is exceptional. She went above and beyond the call of duty and it shows in the work she has delivered.</p>
+        <p class="testimonial-detail">One of the things I learned from Nadia is to be hungrier to learn and have confidence I can self-educate. Several times in the project there were new concepts (whether design, commerce, etc.), this never phased Nadia, and each time she came back having done a tonne of research with concise informed conclusions.”</p>
+      </div>
+    </article>
+    <article class="testimonial-card">
+      <div class="testimonial-author">
+        <h3>John Holland</h3>
+        <p class="testimonial-role">CEO of WholeWorldBand</p>
+      </div>
+      <div class="testimonial-body">
+        <p class="testimonial-lead">“Nadia is one of those people you just love working with. She is smart, inclusive, driven, focused, and one of the nicest people you could hope to meet.</p>
+        <p class="testimonial-detail">She has an incredible eye for detail and beauty and raises the bar of what people thought was possible. She balances this with a pragmatic approach to what is possible technically and from a budgetary perspective. Everyone in my company loved working with Nadia.”</p>
+      </div>
+    </article>
+  </div>
+</section>
+  </main>
+  <footer class="site-footer" id="footer">
+  <p>
+    This website was designed and built by Nadia Idris.
+  </p>
+  <p class="footer-colophon">
+    It has zero npm dependencies and runs on plain HTML, modern CSS, and ~3 KB (gzipped) of vanilla JavaScript.
+    <a href="https://github.com/NadiaIdris/portfolio2020" target="_blank" rel="noopener noreferrer">View the source</a>.
+  </p>
+  <p class="footer-copyright">&copy; 2026 Nadia Idris</p>
+  <div class="footer-icons">
+    <a href="https://github.com/NadiaIdris" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="footer-social-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-github"></use></svg></a>
+      <a href="https://medium.com/@NadiaIdris" target="_blank" rel="noopener noreferrer" aria-label="Medium" title="Medium"><svg class="footer-social-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-medium"></use></svg></a>
+      <a href="https://dribbble.com/NadiaIdris" target="_blank" rel="noopener noreferrer" aria-label="Dribbble" title="Dribbble"><svg class="footer-social-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-dribbble"></use></svg></a>
+      <a href="https://www.linkedin.com/in/nadiaidris1/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="footer-social-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-linkedin"></use></svg></a>
+  </div>
+</footer>
+  <contact-pill class="contact-pill" role="region" aria-label="Get in touch">
+  <div class="contact-pill-content" data-pill-content>
+    <div class="contact-pill-inner">
+      <button type="button" class="contact-pill-dismiss" data-pill-collapse aria-label="Minimize contact bar">
+        <svg width="10" height="10" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-close"></use></svg>
+      </button>
+      <div class="contact-pill-main">
+        <span class="contact-pill-prompt">Interested in working together?</span>
+        <span class="contact-pill-email-row">
+          <a href="mailto:nadia@fasterlap.com" class="contact-strip-email">nadia@fasterlap.com</a>
+          <copy-email data-email="nadia@fasterlap.com">
+            <button type="button" class="contact-strip-copy">
+              <span data-copy-label aria-live="polite">Copy</span>
+            </button>
+          </copy-email>
+        </span>
+      </div>
+      <span class="contact-strip-sep" aria-hidden="true">&middot;</span>
+      <a href="https://www.linkedin.com/in/nadiaidris1/" target="_blank" rel="noopener noreferrer" class="contact-strip-btn">
+        <span>View my LinkedIn</span>
+        <svg class="new-window-icon" width="9" height="9" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-new-window"></use></svg>
+      </a>
+      <a href="https://github.com/NadiaIdris" target="_blank" rel="noopener noreferrer" class="contact-strip-btn">
+        <span>View my GitHub</span>
+        <svg class="new-window-icon" width="9" height="9" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-new-window"></use></svg>
+      </a>
+    </div>
+  </div>
+  <button type="button" class="contact-pill-fab" data-pill-expand aria-label="Open contact options" aria-expanded="true" inert>
+    <img src="/assets/icons/crocodile.svg" alt="Open contact options" width="38" height="34" class="contact-pill-wave" decoding="async" aria-hidden="true">
+  </button>
+</contact-pill>
+  
+</body>
+</html>

@@ -1,3 +1,0 @@
-const sharedObject = {};
-
-export { sharedObject };

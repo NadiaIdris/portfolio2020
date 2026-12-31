@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Social network for emerging musicians and fans.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-px7YA4T0ffmqOFQ86uHJKepYqOgzmrbhMy7bSt13UG8='; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Nadia Idris - Inmusik</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <link rel="preload" href="/assets/fonts/gilroy-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script>(()=>{try{const d=document.documentElement;const t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t;if(!sessionStorage.getItem("logoAnimated")){d.dataset.logoIntro="1";sessionStorage.setItem("logoAnimated","1");}}catch{}})();</script>
+  <script type="module" src="/assets/scripts/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" id="app-bar">
+  <div class="site-header-inner">
+    <a href="/" class="logo-link" aria-label="Nadia Idris home page" title="Nadia Idris home page">
+      <svg class="logo logo-light" width="40" height="22" viewBox="215 130 442 240" aria-hidden="true" focusable="false">
+        <path class="logo-light-n" d="M 215 130 L 312 130 L 410 238 L 410 370 L 312 272 L 312 370 L 215 370 Z" />
+        <rect class="logo-light-yellow" x="410" y="130" width="97" height="240" />
+        <circle class="logo-light-yellow logo-dot logo-light-dot" cx="0" cy="0" r="48" />
+      </svg>
+      <svg class="logo logo-dark" width="40" height="22" viewBox="190 140 500 280" aria-hidden="true" focusable="false">
+        <polygon class="logo-dark-shape" points="190,140 300,140 415,295 415,140 525,140 525,420 415,420 300,265 300,420 190,420" />
+        <circle class="logo-dark-shape logo-dot logo-dark-dot" cx="0" cy="0" r="55" />
+      </svg>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/" class="nav-link">Home</a>
+
+      <div class="nav-dropdown-wrapper">
+        <button
+          type="button"
+          class="nav-link nav-trigger nav-trigger-code"
+          popovertarget="code-dropdown"
+          aria-haspopup="menu"
+        >Code<svg class="nav-chevron" width="10" height="10" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-chevron-down"></use></svg></button>
+        <div id="code-dropdown" popover class="nav-popover nav-popover-code">
+          <div class="nav-popover-arrow" aria-hidden="true"></div>
+          <div class="dropdown code-dropdown-width">
+            <a href="/projects/students-app/" class="dropdown-item">
+        <span class="dropdown-label">Students App</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="React" focusable="false"><use href="/assets/icons/sprite.svg#badge-react"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="TypeScript" focusable="false"><use href="/assets/icons/sprite.svg#badge-ts"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="Node.js" focusable="false"><use href="/assets/icons/sprite.svg#badge-node"></use></svg></span>
+      </a>
+<a href="/projects/spreadsheet-prototype/" class="dropdown-item">
+        <span class="dropdown-label">Spreadsheet Prototype App</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="React" focusable="false"><use href="/assets/icons/sprite.svg#badge-react"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="TypeScript" focusable="false"><use href="/assets/icons/sprite.svg#badge-ts"></use></svg></span>
+      </a>
+<a href="/projects/planner-app/" class="dropdown-item">
+        <span class="dropdown-label">Planner App</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="JavaScript" focusable="false"><use href="/assets/icons/sprite.svg#badge-js"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="HTML" focusable="false"><use href="/assets/icons/sprite.svg#badge-html"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="CSS" focusable="false"><use href="/assets/icons/sprite.svg#badge-css"></use></svg></span>
+      </a>
+<a href="/projects/weather-app/" class="dropdown-item">
+        <span class="dropdown-label">Weather App</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="JavaScript" focusable="false"><use href="/assets/icons/sprite.svg#badge-js"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="HTML" focusable="false"><use href="/assets/icons/sprite.svg#badge-html"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="CSS" focusable="false"><use href="/assets/icons/sprite.svg#badge-css"></use></svg></span>
+      </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-dropdown-wrapper">
+        <button
+          type="button"
+          class="nav-link nav-trigger nav-trigger-designs nav-selected"
+          popovertarget="designs-dropdown"
+          aria-haspopup="menu"
+        >Designs<svg class="nav-chevron" width="10" height="10" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-chevron-down"></use></svg></button>
+        <div id="designs-dropdown" popover class="nav-popover nav-popover-designs">
+          <div class="nav-popover-arrow" aria-hidden="true"></div>
+          <div class="dropdown">
+            <a href="/projects/truckx/" class="dropdown-item">
+        <span class="dropdown-label">TruckX</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="iOS" focusable="false"><use href="/assets/icons/sprite.svg#badge-ios"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="Android" focusable="false"><use href="/assets/icons/sprite.svg#badge-android"></use></svg></span>
+      </a>
+<a href="/projects/abbey-road-studios/" class="dropdown-item">
+        <span class="dropdown-label">Abbey Road Studios</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="Web" focusable="false"><use href="/assets/icons/sprite.svg#badge-web"></use></svg></span>
+      </a>
+<a href="/projects/uamp/" class="dropdown-item">
+        <span class="dropdown-label">Universal Android Music Player</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="Android" focusable="false"><use href="/assets/icons/sprite.svg#badge-android"></use></svg></span>
+      </a>
+<a href="/projects/inmusik/" class="dropdown-item is-selected" aria-current="page">
+        <span class="dropdown-label">Inmusik</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="Web" focusable="false"><use href="/assets/icons/sprite.svg#badge-web"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="iOS" focusable="false"><use href="/assets/icons/sprite.svg#badge-ios"></use></svg></span>
+      </a>
+<a href="/projects/wholeworldband/" class="dropdown-item">
+        <span class="dropdown-label">WholeWorldBand</span>
+        <span class="app-logos-container"><svg class="tech-badge" width="34" height="34" role="img" aria-label="Web" focusable="false"><use href="/assets/icons/sprite.svg#badge-web"></use></svg></span>
+      </a>
+          </div>
+        </div>
+      </div>
+
+      <a href="/about/" class="nav-link">About</a>
+    </nav>
+
+    <div class="nav-actions">
+      <theme-toggle>
+        <button
+          type="button"
+          role="switch"
+          aria-checked="false"
+          aria-label="Toggle dark theme"
+          class="theme-switch"
+        >
+          <span class="theme-switch-thumb">
+            <svg class="theme-switch-icon" width="12" height="12" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-moon"></use></svg>
+          </span>
+        </button>
+      </theme-toggle>
+      <a
+        href="https://github.com/NadiaIdris/portfolio2020"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Nadia Idris GitHub page"
+        aria-label="Nadia Idris GitHub repository"
+        class="nav-github-link"
+      >
+        <svg class="github-logo" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-github"></use></svg>
+      </a>
+    </div>
+  </div>
+</header>
+  <main id="main-content">
+    <article class="project-page">
+  <section class="project-header">
+  <h1>Inmusik</h1>
+  <p class="project-header-description">Social network for emerging musicians and fans.</p>
+  
+  <div class="project-hero-media">
+    <img src="/assets/images/inmusik-main-2746x1342.webp" alt="Inmusik" width="2747" height="1342" class="project-hero-img" decoding="async" fetchpriority="high">
+  </div>
+</section>
+  <section class="project-section">
+  <h2>About project</h2>
+  <ul class="dash-list about-project-list">
+    <li><strong>Project duration:</strong> 2012 Jan - 2016 Jun (4 years, 6 months)</li>
+    <li><strong>Platform:</strong> Web, iOS</li>
+    <li><strong>Final screens designed:</strong> over 1200 screens in 4 years and 6 months</li>
+  </ul>
+  <ul class="dash-list about-project-role-list">
+    <li><strong>My role:</strong> Product Design Director and Co-Founder</li>
+    <li><strong>My direct contribution:</strong> My direct contribution as Product Design Director: My job was to design the product. I designed all the screens for the web and iOS applications from 2012-2016. Came up with features for music listeners to discover new music (Quickplay), how to make playlists using Quickplay, and a way to remind listeners who are the emerging musicians they are following. My direct contribution as a Co-Founder: Created and managed marketing efforts.</li>
+  </ul>
+</section>
+  <section class="project-section">
+  <h2>About Inmusik</h2>
+  <div class="prose">
+    <p>Inmusik is a social music platform for emerging musicians to connect, engage, and monetize their current and future fan engagement.</p>
+  <p>Emeraz started out as an online collaboration platform in 2010. From 2012-2015 the platform became a social network for musicians and their fans allowing musicians to share, sell their music, gain followers, and more. In 2015, the founder and I rebranded Emeraz to Inmusik. Inmusik shifted the focus of the platform on music listener experience and getting emerging music heard.</p>
+  </div>
+</section>
+  <section class="project-section">
+  <h2>Features</h2>
+  <ul class="dash-list">
+    <li><strong>Discover </strong>music through quickplay.</li>
+    <li><strong>Organize </strong>collected music to playlists using quickplay</li>
+    <li><strong>Other features: </strong>follow musicians, listen to music, browse journal entries made by musicians, view musician photos, videos, events, etc.</li>
+  </ul>
+</section>
+  <section class="project-section">
+  <h2>User stories</h2>
+  <div class="prose"><p>Inmusik has three kinds of users. First is emerging music listeners, second is emerging musicians, third is music industry businesses (recording studios, mixing/mastering engineers, A&amp;Rs/talent scouts, etc).</p></div>
+  <div class="media-frame">
+    <button type="button" class="media-zoom-btn" aria-label="View Inmusik user stories larger">
+      <img src="/assets/images/inmusik-user-stories.webp" alt="Inmusik user stories" width="2217" height="1206" class="zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/inmusik-user-stories.webp" data-lightbox-type="image" data-lightbox-group="inmusik-user-stories">
+    </button>
+  </div>
+</section>
+  <section class="project-section gallery-section">
+  <div class="gallery-header">
+    <h2>High fidelity web mockups</h2>
+    <div class="prose gallery-prose"><p>Visual design goals were to distinguish Inmusik platform visually by using royal blue and white color combination. There is also a strong emphasis on typography and layout because content on the platform is generated by the users.</p></div>
+  </div>
+  <scroll-carousel class="carousel gallery-carousel is-web">
+    <button type="button" class="carousel-btn carousel-prev" data-carousel-prev aria-label="Previous screenshot" hidden>
+      <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-left"></use></svg>
+    </button>
+    <div class="carousel-track gallery-track" data-carousel-track>
+      <button type="button" class="gallery-slide-btn is-web" aria-label="View Discovery page larger">
+      <img src="/assets/images/inmusik-web-discovery.webp" alt="Discovery page" width="1425" height="980" class="gallery-image gallery-image-web zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/inmusik-web-discovery.webp" data-lightbox-type="image" data-lightbox-group="inmusik-web-gallery" data-lightbox-index="0">
+    </button>
+      <button type="button" class="gallery-slide-btn is-web" aria-label="View Get ready page larger">
+      <img src="/assets/images/inmusik-web-get-ready.webp" alt="Get ready page" width="1425" height="772" class="gallery-image gallery-image-web zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/inmusik-web-get-ready.webp" data-lightbox-type="image" data-lightbox-group="inmusik-web-gallery" data-lightbox-index="1">
+    </button>
+      <button type="button" class="gallery-slide-btn is-web" aria-label="View Quickplay larger">
+      <img src="/assets/images/inmusik-web-quickplay.webp" alt="Quickplay" width="1425" height="772" class="gallery-image gallery-image-web zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/inmusik-web-quickplay.webp" data-lightbox-type="image" data-lightbox-group="inmusik-web-gallery" data-lightbox-index="2">
+    </button>
+      <button type="button" class="gallery-slide-btn is-web" aria-label="View Quickplay finished page larger">
+      <img src="/assets/images/inmusik-web-finished-listen-songs.webp" alt="Quickplay finished page" width="1425" height="772" class="gallery-image gallery-image-web zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/inmusik-web-finished-listen-songs.webp" data-lightbox-type="image" data-lightbox-group="inmusik-web-gallery" data-lightbox-index="3">
+    </button>
+      <button type="button" class="gallery-slide-btn is-web" aria-label="View My profile larger">
+      <img src="/assets/images/inmusik-web-my-profile.webp" alt="My profile" width="1425" height="1034" class="gallery-image gallery-image-web zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/inmusik-web-my-profile.webp" data-lightbox-type="image" data-lightbox-group="inmusik-web-gallery" data-lightbox-index="4">
+    </button>
+      <button type="button" class="gallery-slide-btn is-web" aria-label="View Artist profile larger">
+      <img src="/assets/images/inmusik-web-artist-profile-home-full-page.webp" alt="Artist profile" width="1425" height="1648" class="gallery-image gallery-image-web zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/inmusik-web-artist-profile-home-full-page.webp" data-lightbox-type="image" data-lightbox-group="inmusik-web-gallery" data-lightbox-index="5">
+    </button>
+      <button type="button" class="gallery-slide-btn is-web" aria-label="View Journals page larger">
+      <img src="/assets/images/inmusik-web-journals.webp" alt="Journals page" width="1425" height="2079" class="gallery-image gallery-image-web zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/inmusik-web-journals.webp" data-lightbox-type="image" data-lightbox-group="inmusik-web-gallery" data-lightbox-index="6">
+    </button>
+      <button type="button" class="gallery-slide-btn is-web" aria-label="View Song page larger">
+      <img src="/assets/images/inmusik-web-song-page.webp" alt="Song page" width="1425" height="1049" class="gallery-image gallery-image-web zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/inmusik-web-song-page.webp" data-lightbox-type="image" data-lightbox-group="inmusik-web-gallery" data-lightbox-index="7">
+    </button>
+    </div>
+    <button type="button" class="carousel-btn carousel-next" data-carousel-next aria-label="Next screenshot" hidden>
+      <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-right"></use></svg>
+    </button>
+  </scroll-carousel>
+</section>
+  <section class="project-section gallery-section">
+  <div class="gallery-header">
+    <h2>High fidelity iOS mockups</h2>
+    <div class="prose gallery-prose"><p>The visual design goal for iOS designs was to match the look and feel as close as possible to web design and keep the design platform-agnostic. So that on a later stage when converting the iOS designs for the Android platform would be relatively straight forward.</p></div>
+  </div>
+  <scroll-carousel class="carousel gallery-carousel is-mobile">
+    <button type="button" class="carousel-btn carousel-prev" data-carousel-prev aria-label="Previous screenshot" hidden>
+      <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-left"></use></svg>
+    </button>
+    <div class="carousel-track gallery-track" data-carousel-track>
+      <button type="button" class="gallery-slide-btn is-mobile" aria-label="View Discovery page larger">
+      <img src="/assets/images/inmusik-ios-discovery.webp" alt="Discovery page" width="1242" height="4456" class="gallery-image gallery-image-mobile zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/inmusik-ios-discovery.webp" data-lightbox-type="image" data-lightbox-group="inmusik-mobile-gallery" data-lightbox-index="0">
+    </button>
+      <button type="button" class="gallery-slide-btn is-mobile" aria-label="View Discovery page with open collection larger">
+      <img src="/assets/images/inmusik-ios-discovery-open-list.webp" alt="Discovery page with open collection" width="1242" height="2229" class="gallery-image gallery-image-mobile zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/inmusik-ios-discovery-open-list.webp" data-lightbox-type="image" data-lightbox-group="inmusik-mobile-gallery" data-lightbox-index="1">
+    </button>
+      <button type="button" class="gallery-slide-btn is-mobile" aria-label="View Open tag discovery page larger">
+      <img src="/assets/images/inmusik-ios-discovery-tag-page.webp" alt="Open tag discovery page" width="1242" height="4457" class="gallery-image gallery-image-mobile zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/inmusik-ios-discovery-tag-page.webp" data-lightbox-type="image" data-lightbox-group="inmusik-mobile-gallery" data-lightbox-index="2">
+    </button>
+      <button type="button" class="gallery-slide-btn is-mobile" aria-label="View My profile larger">
+      <img src="/assets/images/inmusik-ios-my-profile.webp" alt="My profile" width="1242" height="2672" class="gallery-image gallery-image-mobile zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/inmusik-ios-my-profile.webp" data-lightbox-type="image" data-lightbox-group="inmusik-mobile-gallery" data-lightbox-index="3">
+    </button>
+      <button type="button" class="gallery-slide-btn is-mobile" aria-label="View Add quick collection pop up larger">
+      <img src="/assets/images/inmusik-ios-add-quick-collection-pop-up.webp" alt="Add quick collection pop up" width="1242" height="2207" class="gallery-image gallery-image-mobile zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/inmusik-ios-add-quick-collection-pop-up.webp" data-lightbox-type="image" data-lightbox-group="inmusik-mobile-gallery" data-lightbox-index="4">
+    </button>
+      <button type="button" class="gallery-slide-btn is-mobile" aria-label="View Quickplay collection end larger">
+      <img src="/assets/images/inmusik-ios-quick-play-collection-end.webp" alt="Quickplay collection end" width="1242" height="2208" class="gallery-image gallery-image-mobile zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/inmusik-ios-quick-play-collection-end.webp" data-lightbox-type="image" data-lightbox-group="inmusik-mobile-gallery" data-lightbox-index="5">
+    </button>
+      <button type="button" class="gallery-slide-btn is-mobile" aria-label="View Name new collection page larger">
+      <img src="/assets/images/inmusik-ios-name-new-collection.webp" alt="Name new collection page" width="1242" height="2207" class="gallery-image gallery-image-mobile zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/inmusik-ios-name-new-collection.webp" data-lightbox-type="image" data-lightbox-group="inmusik-mobile-gallery" data-lightbox-index="6">
+    </button>
+      <button type="button" class="gallery-slide-btn is-mobile" aria-label="View Finished collection page larger">
+      <img src="/assets/images/inmusik-ios-finished-collection.webp" alt="Finished collection page" width="1242" height="2217" class="gallery-image gallery-image-mobile zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/inmusik-ios-finished-collection.webp" data-lightbox-type="image" data-lightbox-group="inmusik-mobile-gallery" data-lightbox-index="7">
+    </button>
+      <button type="button" class="gallery-slide-btn is-mobile" aria-label="View Quickplay get ready page larger">
+      <img src="/assets/images/inmusik-ios-quick-play-get-ready.webp" alt="Quickplay get ready page" width="1242" height="2208" class="gallery-image gallery-image-mobile zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/inmusik-ios-quick-play-get-ready.webp" data-lightbox-type="image" data-lightbox-group="inmusik-mobile-gallery" data-lightbox-index="8">
+    </button>
+      <button type="button" class="gallery-slide-btn is-mobile" aria-label="View Quickplay page larger">
+      <img src="/assets/images/inmusik-ios-quick-play-one-page.webp" alt="Quickplay page" width="1242" height="2208" class="gallery-image gallery-image-mobile zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/inmusik-ios-quick-play-one-page.webp" data-lightbox-type="image" data-lightbox-group="inmusik-mobile-gallery" data-lightbox-index="9">
+    </button>
+      <button type="button" class="gallery-slide-btn is-mobile" aria-label="View Quickplay end page larger">
+      <img src="/assets/images/inmusik-ios-quick-play-end.webp" alt="Quickplay end page" width="1242" height="2208" class="gallery-image gallery-image-mobile zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/inmusik-ios-quick-play-end.webp" data-lightbox-type="image" data-lightbox-group="inmusik-mobile-gallery" data-lightbox-index="10">
+    </button>
+      <button type="button" class="gallery-slide-btn is-mobile" aria-label="View Journals page larger">
+      <img src="/assets/images/inmusik-ios-journals.webp" alt="Journals page" width="1242" height="7236" class="gallery-image gallery-image-mobile zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/inmusik-ios-journals.webp" data-lightbox-type="image" data-lightbox-group="inmusik-mobile-gallery" data-lightbox-index="11">
+    </button>
+      <button type="button" class="gallery-slide-btn is-mobile" aria-label="View Artist page larger">
+      <img src="/assets/images/inmusik-ios-artists-page.webp" alt="Artist page" width="1242" height="5566" class="gallery-image gallery-image-mobile zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/inmusik-ios-artists-page.webp" data-lightbox-type="image" data-lightbox-group="inmusik-mobile-gallery" data-lightbox-index="12">
+    </button>
+      <button type="button" class="gallery-slide-btn is-mobile" aria-label="View Artist songs page larger">
+      <img src="/assets/images/inmusik-ios-artists-page-songs.webp" alt="Artist songs page" width="1242" height="2342" class="gallery-image gallery-image-mobile zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/inmusik-ios-artists-page-songs.webp" data-lightbox-type="image" data-lightbox-group="inmusik-mobile-gallery" data-lightbox-index="13">
+    </button>
+      <button type="button" class="gallery-slide-btn is-mobile" aria-label="View Song page larger">
+      <img src="/assets/images/inmusik-ios-song-page.webp" alt="Song page" width="1242" height="3532" class="gallery-image gallery-image-mobile zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/inmusik-ios-song-page.webp" data-lightbox-type="image" data-lightbox-group="inmusik-mobile-gallery" data-lightbox-index="14">
+    </button>
+    </div>
+    <button type="button" class="carousel-btn carousel-next" data-carousel-next aria-label="Next screenshot" hidden>
+      <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-right"></use></svg>
+    </button>
+  </scroll-carousel>
+</section>
+  <section class="project-section">
+  <h2>Articles about Inmusik/Emeraz</h2>
+  <ul class="dash-list">
+    <li><a href="https://www.siliconrepublic.com/start-ups/in-musik-san-francisco-brand-capital-times-india-china-next-unicorn" target="_blank" rel="noopener noreferrer" class="platform-link">Irish start-up Inmusik’s move to San Francisco hits right note as it raises $7m (2016)</a></li>
+    <li><a href="https://www.siliconrepublic.com/play/irish-start-up-launches-its-emerging-music-discovery-tool" target="_blank" rel="noopener noreferrer" class="platform-link">Irish start-up launches its emerging music discovery tool (2014)</a></li>
+    <li><a href="https://www.musictech.net/news/emeraz-the-next-big-thing-officially-launches/" target="_blank" rel="noopener noreferrer" class="platform-link">Emeraz – The Next Big Thing Officially Launches! (2013)</a></li>
+    <li><a href="https://www.musictech.net/news/emeraz-the-next-big-thing/" target="_blank" rel="noopener noreferrer" class="platform-link">Emeraz: The Next Big Thing? (2013)</a></li>
+    <li><a href="https://www.siliconrepublic.com/gear/irish-start-up-emeraz-creates-new-personal-song-coach-for-music-makers" target="_blank" rel="noopener noreferrer" class="platform-link">Irish start-up Emeraz creates new ‘Personal Song Coach’ for music-makers (2013)</a></li>
+    <li><a href="https://www.siliconrepublic.com/start-ups/tech-start-up-of-the-week-emeraz-com" target="_blank" rel="noopener noreferrer" class="platform-link">Tech start-up of the week: Emeraz.com (2012)</a></li>
+  </ul>
+</section>
+</article>
+
+<section class="projects-carousel-section has-top-space">
+  <h2 class="section-heading">More design projects</h2>
+  <scroll-carousel class="carousel projects-carousel is-design">
+    <button type="button" class="carousel-btn carousel-prev" data-carousel-prev aria-label="Previous project" hidden>
+      <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-left"></use></svg>
+    </button>
+    <div class="carousel-track projects-track" data-carousel-track>
+      <a href="/projects/truckx/" class="project-card is-design">
+        <div class="project-card-media">
+          <img src="/assets/images/truckx-708x708.webp" alt="TruckX image" width="708" height="708" class="project-card-img" loading="lazy" decoding="async">
+        </div>
+        <div class="project-card-meta">
+          <h3 class="project-card-title">TruckX</h3>
+          <div class="project-card-footer">
+            <p class="project-card-desc">Electronic logbook and trip planning app for truck drivers.</p>
+            <div class="project-card-badges"><svg class="tech-badge" width="34" height="34" role="img" aria-label="iOS" focusable="false"><use href="/assets/icons/sprite.svg#badge-ios"></use></svg><svg class="tech-badge" width="34" height="34" role="img" aria-label="Android" focusable="false"><use href="/assets/icons/sprite.svg#badge-android"></use></svg></div>
+          </div>
+        </div>
+      </a>
+      <a href="/projects/abbey-road-studios/" class="project-card is-design">
+        <div class="project-card-media">
+          <img src="/assets/images/abbey-road-studios-708x708.webp" alt="Abbey Road Studios image" width="708" height="708" class="project-card-img" loading="lazy" decoding="async">
+        </div>
+        <div class="project-card-meta">
+          <h3 class="project-card-title">Abbey Road Studios</h3>
+          <div class="project-card-footer">
+            <p class="project-card-desc">Web app design for the most famous recording studio in the world.</p>
+            <div class="project-card-badges"><svg class="tech-badge" width="34" height="34" role="img" aria-label="Web" focusable="false"><use href="/assets/icons/sprite.svg#badge-web"></use></svg></div>
+          </div>
+        </div>
+      </a>
+      <a href="/projects/uamp/" class="project-card is-design">
+        <div class="project-card-media">
+          <img src="/assets/images/uamp-708x708.webp" alt="Universal Android Music Player" width="708" height="708" class="project-card-img" loading="lazy" decoding="async">
+        </div>
+        <div class="project-card-meta">
+          <h3 class="project-card-title">Universal Android Music Player</h3>
+          <div class="project-card-footer">
+            <p class="project-card-desc">Sample music app for Android media developers by Google.</p>
+            <div class="project-card-badges"><svg class="tech-badge" width="34" height="34" role="img" aria-label="Android" focusable="false"><use href="/assets/icons/sprite.svg#badge-android"></use></svg></div>
+          </div>
+        </div>
+      </a>
+      <a href="/projects/wholeworldband/" class="project-card is-design">
+        <div class="project-card-media">
+          <img src="/assets/images/wwb-708x708.webp" alt="WholeWorldBand" width="708" height="708" class="project-card-img" loading="lazy" decoding="async">
+        </div>
+        <div class="project-card-meta">
+          <h3 class="project-card-title">WholeWorldBand</h3>
+          <div class="project-card-footer">
+            <p class="project-card-desc">Online recording studio for the whole world.</p>
+            <div class="project-card-badges"><svg class="tech-badge" width="34" height="34" role="img" aria-label="Web" focusable="false"><use href="/assets/icons/sprite.svg#badge-web"></use></svg></div>
+          </div>
+        </div>
+      </a>
+    </div>
+    <button type="button" class="carousel-btn carousel-next" data-carousel-next aria-label="Next project" hidden>
+      <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-right"></use></svg>
+    </button>
+  </scroll-carousel>
+</section>
+  </main>
+  <footer class="site-footer" id="footer">
+  <p>
+    This website was designed and built by Nadia Idris.
+  </p>
+  <p class="footer-colophon">
+    It has zero npm dependencies and runs on plain HTML, modern CSS, and ~3 KB (gzipped) of vanilla JavaScript.
+    <a href="https://github.com/NadiaIdris/portfolio2020" target="_blank" rel="noopener noreferrer">View the source</a>.
+  </p>
+  <p class="footer-copyright">&copy; 2026 Nadia Idris</p>
+  <div class="footer-icons">
+    <a href="https://github.com/NadiaIdris" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="footer-social-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-github"></use></svg></a>
+      <a href="https://medium.com/@NadiaIdris" target="_blank" rel="noopener noreferrer" aria-label="Medium" title="Medium"><svg class="footer-social-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-medium"></use></svg></a>
+      <a href="https://dribbble.com/NadiaIdris" target="_blank" rel="noopener noreferrer" aria-label="Dribbble" title="Dribbble"><svg class="footer-social-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-dribbble"></use></svg></a>
+      <a href="https://www.linkedin.com/in/nadiaidris1/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="footer-social-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-linkedin"></use></svg></a>
+  </div>
+</footer>
+  <contact-pill class="contact-pill" role="region" aria-label="Get in touch">
+  <div class="contact-pill-content" data-pill-content>
+    <div class="contact-pill-inner">
+      <button type="button" class="contact-pill-dismiss" data-pill-collapse aria-label="Minimize contact bar">
+        <svg width="10" height="10" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-close"></use></svg>
+      </button>
+      <div class="contact-pill-main">
+        <span class="contact-pill-prompt">Interested in working together?</span>
+        <span class="contact-pill-email-row">
+          <a href="mailto:nadia@fasterlap.com" class="contact-strip-email">nadia@fasterlap.com</a>
+          <copy-email data-email="nadia@fasterlap.com">
+            <button type="button" class="contact-strip-copy">
+              <span data-copy-label aria-live="polite">Copy</span>
+            </button>
+          </copy-email>
+        </span>
+      </div>
+      <span class="contact-strip-sep" aria-hidden="true">&middot;</span>
+      <a href="https://www.linkedin.com/in/nadiaidris1/" target="_blank" rel="noopener noreferrer" class="contact-strip-btn">
+        <span>View my LinkedIn</span>
+        <svg class="new-window-icon" width="9" height="9" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-new-window"></use></svg>
+      </a>
+      <a href="https://github.com/NadiaIdris" target="_blank" rel="noopener noreferrer" class="contact-strip-btn">
+        <span>View my GitHub</span>
+        <svg class="new-window-icon" width="9" height="9" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-new-window"></use></svg>
+      </a>
+    </div>
+  </div>
+  <button type="button" class="contact-pill-fab" data-pill-expand aria-label="Open contact options" aria-expanded="true" inert>
+    <img src="/assets/icons/crocodile.svg" alt="Open contact options" width="38" height="34" class="contact-pill-wave" decoding="async" aria-hidden="true">
+  </button>
+</contact-pill>
+  <image-lightbox>
+  <dialog id="lightbox-dialog" class="lightbox-dialog" closedby="any" aria-label="Media preview">
+    <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close preview">
+      <svg class="lightbox-close-icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-close"></use></svg>
+    </button>
+    <button type="button" class="lightbox-nav lightbox-prev" data-lightbox-prev aria-label="Previous image" hidden>
+      <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-left"></use></svg>
+    </button>
+    <div class="lightbox-stage" data-lightbox-stage></div>
+    <button type="button" class="lightbox-nav lightbox-next" data-lightbox-next aria-label="Next image" hidden>
+      <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-right"></use></svg>
+    </button>
+  </dialog>
+</image-lightbox>
+</body>
+</html>
