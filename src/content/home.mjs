@@ -30,7 +30,7 @@ export const HOME = {
     },
     {
       title: "What drives me",
-      html: "Working beside sharp people who deeply care about <strong>the person on the other side of the screen</strong>, and who welcome the kind of honest disagreement that leaves the product stronger for it. That is what gets me out of bed excited to build.",
+      html: "Working beside smart people who deeply care about <strong>the experience of the person on the other side of the screen</strong>, and who welcome the kind of honest disagreement that leaves the product stronger for it. That is what gets me out of bed excited to build.",
     },
   ],
   contact: {
