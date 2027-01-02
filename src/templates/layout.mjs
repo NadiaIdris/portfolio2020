@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { HOME } from "../content/home.mjs";
 import { SITE } from "../content/site.mjs";
-import { escapeHtml, icon } from "./html.mjs";
+import { escapeHtml, icon, renderNewTabHint } from "./html.mjs";
 import { renderNavbar } from "./navbar.mjs";
 import { renderFooter } from "./footer.mjs";
 
@@ -34,11 +34,12 @@ function renderLightboxDialog() {
     <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close preview">
       ${icon("icon-close", { className: "lightbox-close-icon", width: 22, height: 22 })}
     </button>
-    <button type="button" class="lightbox-nav lightbox-prev" data-lightbox-prev aria-label="Previous image" hidden>
+    <button type="button" class="lightbox-nav lightbox-prev" data-lightbox-prev aria-label="Previous item" hidden>
       ${icon("icon-arrow-left", { className: "arrow-icon", width: 14, height: 22 })}
     </button>
     <div class="lightbox-stage" data-lightbox-stage></div>
-    <button type="button" class="lightbox-nav lightbox-next" data-lightbox-next aria-label="Next image" hidden>
+    <p class="sr-only" data-lightbox-status aria-live="polite"></p>
+    <button type="button" class="lightbox-nav lightbox-next" data-lightbox-next aria-label="Next item" hidden>
       ${icon("icon-arrow-right", { className: "arrow-icon", width: 14, height: 22 })}
     </button>
   </dialog>
@@ -58,7 +59,7 @@ function renderContactStrip() {
         <span class="contact-pill-email-row">
           <a href="mailto:${email}" class="contact-strip-email">${email}</a>
           <copy-email data-email="${email}">
-            <button type="button" class="contact-strip-copy">
+            <button type="button" class="contact-strip-copy" aria-label="Copy email address">
               <span data-copy-label aria-live="polite">Copy</span>
             </button>
           </copy-email>
@@ -67,11 +68,11 @@ function renderContactStrip() {
       <span class="contact-strip-sep" aria-hidden="true">&middot;</span>
       <a href="${SITE.linkedinUrl}" target="_blank" rel="noopener noreferrer" class="contact-strip-btn">
         <span>View my LinkedIn</span>
-        ${icon("icon-new-window", { className: "new-window-icon", width: 9, height: 9 })}
+        ${renderNewTabHint(9)}
       </a>
       <a href="${SITE.githubProfileUrl}" target="_blank" rel="noopener noreferrer" class="contact-strip-btn">
         <span>View my GitHub</span>
-        ${icon("icon-new-window", { className: "new-window-icon", width: 9, height: 9 })}
+        ${renderNewTabHint(9)}
       </a>
     </div>
   </div>
@@ -112,7 +113,7 @@ export function renderLayout({
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   ${renderNavbar(currentPath)}
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     ${content}
   </main>
   ${renderFooter()}

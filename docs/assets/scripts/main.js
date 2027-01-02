@@ -1,162 +1,177 @@
-const DARK_QUERY = "(prefers-color-scheme: dark)";
-class ThemeToggle extends HTMLElement {
-connectedCallback() {
-this.btn = this.querySelector("button");
-if (!this.btn) return;
-this.mql = window.matchMedia(DARK_QUERY);
-this.sync();
-this.onClick = () => {
-const next = this.isDark() ? "light" : "dark";
-document.documentElement.dataset.theme = next;
-try {
-localStorage.setItem("theme", next);
-} catch {
+const reducedMotionQuery = matchMedia("(prefers-reduced-motion: reduce)");
+class BaseElement extends HTMLElement {
+query(selector) {
+return this.querySelector(selector);
 }
+connectListeners() {
+this.listenerController?.abort();
+this.listenerController = new AbortController();
+return { signal: this.listenerController.signal };
+}
+disconnectedCallback() {
+this.listenerController?.abort();
+}
+}
+const DARK_QUERY = "(prefers-color-scheme: dark)";
+class ThemeToggle extends BaseElement {
+connectedCallback() {
+this.switchBtn = this.query("button");
+if (!this.switchBtn) return;
+const rootDataset = document.documentElement.dataset;
+this.darkMediaQuery = matchMedia(DARK_QUERY);
 this.sync();
-this.notify(next);
-};
-this.onSystemChange = () => {
-if (!document.documentElement.dataset.theme) {
+const listenerOptions = this.connectListeners();
+this.switchBtn.addEventListener(
+"click",
+() => {
+const nextTheme = this.isDark() ? "light" : "dark";
+rootDataset.theme = nextTheme;
+try {
+localStorage.setItem("theme", nextTheme);
+} catch {}
+this.sync();
+this.notify(nextTheme);
+},
+listenerOptions
+);
+this.darkMediaQuery.addEventListener(
+"change",
+() => {
+if (!rootDataset.theme) {
 this.sync();
 this.notify(this.isDark() ? "dark" : "light");
 }
-};
-this.btn.addEventListener("click", this.onClick);
-this.mql.addEventListener("change", this.onSystemChange);
-}
-disconnectedCallback() {
-this.btn?.removeEventListener("click", this.onClick);
-this.mql?.removeEventListener("change", this.onSystemChange);
+},
+listenerOptions
+);
 }
 isDark() {
-const explicit = document.documentElement.dataset.theme;
-if (explicit === "dark") return true;
-if (explicit === "light") return false;
-return this.mql.matches;
+const explicitTheme = document.documentElement.dataset.theme;
+return explicitTheme ? explicitTheme === "dark" : this.darkMediaQuery.matches;
 }
 sync() {
-this.btn.setAttribute("aria-checked", String(this.isDark()));
+this.switchBtn.setAttribute("aria-checked", String(this.isDark()));
 }
 notify(theme) {
 this.dispatchEvent(new CustomEvent("themechange", { bubbles: true, detail: { theme } }));
 }
 }
 customElements.define("theme-toggle", ThemeToggle);
-class ScrollCarousel extends HTMLElement {
+class ScrollCarousel extends BaseElement {
 connectedCallback() {
-this.track = this.querySelector("[data-carousel-track]");
-this.prevBtn = this.querySelector("[data-carousel-prev]");
-this.nextBtn = this.querySelector("[data-carousel-next]");
-if (!this.track || !this.prevBtn || !this.nextBtn) return;
-const first = this.track.firstElementChild;
-const last = this.track.lastElementChild;
-if (!first || !last || first === last) return;
-this.onPrev = () => this.slide(-1);
-this.onNext = () => this.slide(1);
-this.prevBtn.addEventListener("click", this.onPrev);
-this.nextBtn.addEventListener("click", this.onNext);
+this.track = this.query("[data-carousel-track]");
+this.prevBtn = this.query("[data-carousel-prev]");
+this.nextBtn = this.query("[data-carousel-next]");
+if (![this.track, this.prevBtn, this.nextBtn].every(Boolean)) return;
+if (this.track.children.length < 2) return;
+const firstSlide = this.track.firstElementChild;
+const lastSlide = this.track.lastElementChild;
+const listenerOptions = this.connectListeners();
+this.prevBtn.addEventListener("click", () => this.slide(-1), listenerOptions);
+this.nextBtn.addEventListener("click", () => this.slide(1), listenerOptions);
+const updateArrowVisibility = (btn, fallbackBtn, shouldHide) => {
+if (shouldHide && document.activeElement === btn) {
+(!fallbackBtn.hidden ? fallbackBtn : this.track.querySelector("a, button"))?.focus();
+}
+btn.hidden = shouldHide;
+};
+this.observer?.disconnect();
 this.observer = new IntersectionObserver(
 (entries) => {
-for (const entry of entries) {
-const fullyVisible = entry.intersectionRatio >= 0.95;
-if (entry.target === first) {
-this.prevBtn.hidden = fullyVisible;
-}
-if (entry.target === last) {
-this.nextBtn.hidden = fullyVisible;
-}
+for (const { target, intersectionRatio } of entries) {
+const shouldHide = intersectionRatio >= 0.95;
+if (target === firstSlide) updateArrowVisibility(this.prevBtn, this.nextBtn, shouldHide);
+if (target === lastSlide) updateArrowVisibility(this.nextBtn, this.prevBtn, shouldHide);
 }
 },
 { root: this.track, threshold: [0, 0.95, 1] }
 );
-this.observer.observe(first);
-this.observer.observe(last);
+this.observer.observe(firstSlide);
+this.observer.observe(lastSlide);
 }
 disconnectedCallback() {
-this.prevBtn?.removeEventListener("click", this.onPrev);
-this.nextBtn?.removeEventListener("click", this.onNext);
+super.disconnectedCallback();
 this.observer?.disconnect();
 }
 slide(direction) {
-const first = this.track.firstElementChild;
+const firstSlide = this.track.firstElementChild;
 const gap = parseFloat(getComputedStyle(this.track).columnGap) || 25;
-const step = first ? first.getBoundingClientRect().width + gap : this.track.clientWidth * 0.8;
-this.track.scrollBy({ left: direction * step, behavior: "smooth" });
+const step = firstSlide ? firstSlide.getBoundingClientRect().width + gap : this.track.clientWidth * 0.8;
+const behavior = reducedMotionQuery.matches ? "auto" : "smooth";
+this.track.scrollBy({ left: direction * step, behavior });
 }
 }
 customElements.define("scroll-carousel", ScrollCarousel);
-class ImageLightbox extends HTMLElement {
+class ImageLightbox extends BaseElement {
 connectedCallback() {
-this.dialog = this.querySelector("dialog");
-this.stage = this.querySelector("[data-lightbox-stage]");
-this.closeBtn = this.querySelector("[data-lightbox-close]");
-this.prevBtn = this.querySelector("[data-lightbox-prev]");
-this.nextBtn = this.querySelector("[data-lightbox-next]");
+this.dialog = this.query("dialog");
+this.stage = this.query("[data-lightbox-stage]");
+this.status = this.query("[data-lightbox-status]");
+this.closeBtn = this.query("[data-lightbox-close]");
+this.prevBtn = this.query("[data-lightbox-prev]");
+this.nextBtn = this.query("[data-lightbox-next]");
 if (!this.dialog || !this.stage) return;
 this.items = [];
 this.index = 0;
-this.onDocClick = (event) => {
-const target = event.target.closest(
-"[data-lightbox-src], .gallery-slide-btn, .media-zoom-btn"
-);
-if (!target) return;
-const mediaEl = target.hasAttribute("data-lightbox-src")
-? target
-: target.querySelector("[data-lightbox-src]");
+const listenerOptions = this.connectListeners();
+document.addEventListener(
+"click",
+(event) => {
+const trigger = event.target.closest("[data-lightbox-src], .gallery-slide-btn, .media-zoom-btn");
+const mediaEl = trigger?.hasAttribute("data-lightbox-src")
+? trigger
+: trigger?.querySelector("[data-lightbox-src]");
 if (!mediaEl) return;
 event.preventDefault();
 this.openFor(mediaEl);
-};
-this.onCloseClick = () => this.dialog.close();
-this.onPrevClick = () => this.step(-1);
-this.onNextClick = () => this.step(1);
-this.onBackdropClick = (event) => {
-if (event.target === this.dialog || event.target === this.stage) {
-this.dialog.close();
-}
-};
-this.onKeyDown = (event) => {
+},
+listenerOptions
+);
+this.closeBtn?.addEventListener("click", () => this.dialog.close(), listenerOptions);
+this.prevBtn?.addEventListener("click", () => this.step(-1), listenerOptions);
+this.nextBtn?.addEventListener("click", () => this.step(1), listenerOptions);
+this.dialog.addEventListener(
+"click",
+(event) => {
+if (event.target === this.dialog || event.target === this.stage) this.dialog.close();
+},
+listenerOptions
+);
+this.dialog.addEventListener(
+"keydown",
+(event) => {
 if (!this.dialog.open || this.items.length <= 1) return;
-if (event.key === "ArrowLeft") {
+if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
 event.preventDefault();
-this.step(-1);
-} else if (event.key === "ArrowRight") {
-event.preventDefault();
-this.step(1);
+this.step(event.key === "ArrowLeft" ? -1 : 1);
 }
-};
-this.onDialogClose = () => {
+},
+listenerOptions
+);
+this.dialog.addEventListener(
+"close",
+() => {
 this.stage.replaceChildren();
+if (this.status) this.status.textContent = "";
 this.items = [];
-};
-document.addEventListener("click", this.onDocClick);
-this.closeBtn?.addEventListener("click", this.onCloseClick);
-this.prevBtn?.addEventListener("click", this.onPrevClick);
-this.nextBtn?.addEventListener("click", this.onNextClick);
-this.dialog.addEventListener("click", this.onBackdropClick);
-this.dialog.addEventListener("keydown", this.onKeyDown);
-this.dialog.addEventListener("close", this.onDialogClose);
-}
-disconnectedCallback() {
-document.removeEventListener("click", this.onDocClick);
-this.closeBtn?.removeEventListener("click", this.onCloseClick);
-this.prevBtn?.removeEventListener("click", this.onPrevClick);
-this.nextBtn?.removeEventListener("click", this.onNextClick);
-this.dialog?.removeEventListener("click", this.onBackdropClick);
-this.dialog?.removeEventListener("keydown", this.onKeyDown);
-this.dialog?.removeEventListener("close", this.onDialogClose);
+this.triggerElement?.focus?.();
+this.triggerElement = null;
+},
+listenerOptions
+);
 }
 openFor(mediaEl) {
+this.triggerElement = mediaEl.closest("button") || document.activeElement;
 const group = mediaEl.dataset.lightboxGroup;
 this.items = group
 ? [...document.querySelectorAll(`[data-lightbox-group="${CSS.escape(group)}"]`)]
 : [mediaEl];
 this.index = Math.max(0, this.items.indexOf(mediaEl));
-const multi = this.items.length > 1;
-if (this.prevBtn) this.prevBtn.hidden = !multi;
-if (this.nextBtn) this.nextBtn.hidden = !multi;
+const hasMultiple = this.items.length > 1;
+if (this.prevBtn) this.prevBtn.hidden = !hasMultiple;
+if (this.nextBtn) this.nextBtn.hidden = !hasMultiple;
+if (!this.dialog.open) this.dialog.showModal();
 this.renderCurrent();
-this.dialog.showModal();
 }
 step(delta) {
 if (this.items.length <= 1) return;
@@ -166,105 +181,107 @@ this.renderCurrent();
 renderCurrent() {
 const item = this.items[this.index];
 if (!item) return;
-if (item.dataset.lightboxType === "video") {
-const video = document.createElement("video");
-video.controls = true;
-video.autoplay = true;
-video.loop = true;
-video.muted = true;
-video.playsInline = true;
-if (item.dataset.lightboxPoster) video.poster = item.dataset.lightboxPoster;
-if (item.dataset.lightboxAlt) video.setAttribute("aria-label", item.dataset.lightboxAlt);
-if (item.dataset.lightboxWebm) {
-const srcWebm = document.createElement("source");
-srcWebm.src = item.dataset.lightboxWebm;
-srcWebm.type = "video/webm";
-video.append(srcWebm);
+const mediaData = item.dataset;
+const alt = mediaData.lightboxAlt || item.getAttribute("alt") || "";
+if (this.status) {
+this.status.textContent =
+this.items.length > 1
+? `Item ${this.index + 1} of ${this.items.length}${alt ? `: ${alt}` : ""}`
+: alt;
 }
-const srcMp4 = document.createElement("source");
-srcMp4.src = item.dataset.lightboxSrc;
-srcMp4.type = "video/mp4";
-video.append(srcMp4);
+if (mediaData.lightboxType === "video") {
+const video = Object.assign(document.createElement("video"), {
+controls: true,
+autoplay: !reducedMotionQuery.matches,
+loop: true,
+muted: true,
+playsInline: true,
+});
+if (mediaData.lightboxPoster) video.poster = mediaData.lightboxPoster;
+if (alt) video.setAttribute("aria-label", alt);
+for (const [src, type] of [
+[mediaData.lightboxWebm, "video/webm"],
+[mediaData.lightboxSrc, "video/mp4"],
+]) {
+if (src) video.append(Object.assign(document.createElement("source"), { src, type }));
+}
 this.stage.replaceChildren(video);
 return;
 }
-const img = document.createElement("img");
-img.src = item.dataset.lightboxSrc;
-img.alt = item.getAttribute("alt") || "";
-this.stage.replaceChildren(img);
+this.stage.replaceChildren(
+Object.assign(document.createElement("img"), { src: mediaData.lightboxSrc, alt })
+);
 }
 }
 customElements.define("image-lightbox", ImageLightbox);
-class YoutubeFacade extends HTMLElement {
+class YoutubeFacade extends BaseElement {
 connectedCallback() {
-this.link = this.querySelector("a");
-if (!this.link) return;
-this.onActivate = (event) => {
+const link = this.query("a");
+if (!link) return;
+link.addEventListener(
+"click",
+(event) => {
 event.preventDefault();
-const videoId = this.dataset.videoId;
+const { videoId, title } = this.dataset;
 if (!videoId) return;
-const iframe = document.createElement("iframe");
-iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
-iframe.title = this.dataset.title || "YouTube video player";
-iframe.allow =
-"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-iframe.allowFullscreen = true;
-iframe.referrerPolicy = "strict-origin-when-cross-origin";
+const iframe = Object.assign(document.createElement("iframe"), {
+src: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`,
+title: title || "YouTube video player",
+allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+allowFullscreen: true,
+referrerPolicy: "strict-origin-when-cross-origin",
+});
 this.replaceChildren(iframe);
-};
-this.link.addEventListener("click", this.onActivate);
-}
-disconnectedCallback() {
-this.link?.removeEventListener("click", this.onActivate);
+iframe.focus();
+},
+this.connectListeners()
+);
 }
 }
 customElements.define("youtube-facade", YoutubeFacade);
-class CopyEmail extends HTMLElement {
+class CopyEmail extends BaseElement {
 connectedCallback() {
-const btn = this.querySelector("button");
-const label = this.querySelector("[data-copy-label]");
-if (!btn || !label) return;
-const fallback = label.textContent;
-this.timer = 0;
-this.btn = btn;
-this.onClick = async () => {
+const copyBtn = this.query("button");
+const label = this.query("[data-copy-label]");
+if (!copyBtn || !label) return;
+const defaultText = label.textContent;
+this.resetTimer = 0;
+copyBtn.addEventListener(
+"click",
+async () => {
 const { email } = this.dataset;
 if (!email) return;
 try {
 await navigator.clipboard.writeText(email);
 label.textContent = "Copied!";
-btn.dataset.copied = "true";
-clearTimeout(this.timer);
-this.timer = setTimeout(() => {
-label.textContent = fallback;
-delete btn.dataset.copied;
+copyBtn.dataset.copied = "true";
+clearTimeout(this.resetTimer);
+this.resetTimer = setTimeout(() => {
+label.textContent = defaultText;
+delete copyBtn.dataset.copied;
 }, 2000);
 } catch {
 location.href = `mailto:${email}`;
 }
-};
-btn.addEventListener("click", this.onClick);
+},
+this.connectListeners()
+);
 }
 disconnectedCallback() {
-this.btn?.removeEventListener("click", this.onClick);
-clearTimeout(this.timer);
+super.disconnectedCallback();
+clearTimeout(this.resetTimer);
 }
 }
 customElements.define("copy-email", CopyEmail);
-class ContactPill extends HTMLElement {
+class ContactPill extends BaseElement {
 connectedCallback() {
-this.content = this.querySelector("[data-pill-content]");
-this.collapseBtn = this.querySelector("[data-pill-collapse]");
-this.expandBtn = this.querySelector("[data-pill-expand]");
-if (!this.content || !this.collapseBtn || !this.expandBtn) return;
-this.onCollapse = () => this.setCollapsed(true);
-this.onExpand = () => this.setCollapsed(false);
-this.collapseBtn.addEventListener("click", this.onCollapse);
-this.expandBtn.addEventListener("click", this.onExpand);
-}
-disconnectedCallback() {
-this.collapseBtn?.removeEventListener("click", this.onCollapse);
-this.expandBtn?.removeEventListener("click", this.onExpand);
+this.content = this.query("[data-pill-content]");
+this.collapseBtn = this.query("[data-pill-collapse]");
+this.expandBtn = this.query("[data-pill-expand]");
+if (![this.content, this.collapseBtn, this.expandBtn].every(Boolean)) return;
+const listenerOptions = this.connectListeners();
+this.collapseBtn.addEventListener("click", () => this.setCollapsed(true), listenerOptions);
+this.expandBtn.addEventListener("click", () => this.setCollapsed(false), listenerOptions);
 }
 setCollapsed(collapsed) {
 this.toggleAttribute("data-collapsed", collapsed);
@@ -281,31 +298,40 @@ const trigger = wrapper.querySelector("[popovertarget]");
 const popover = trigger && document.getElementById(trigger.getAttribute("popovertarget"));
 if (!trigger || !popover) continue;
 let closeTimer = 0;
-const open = (e) => {
-if (e.pointerType !== "mouse") return;
+const isOpen = () => popover.matches(":popover-open");
+const openOnHover = (event) => {
+if (event.pointerType !== "mouse") return;
 clearTimeout(closeTimer);
-if (!popover.matches(":popover-open")) popover.showPopover();
+if (!isOpen()) popover.showPopover();
 };
-const scheduleClose = (e) => {
-if (e.pointerType !== "mouse") return;
+const scheduleClose = (event) => {
+if (event.pointerType !== "mouse") return;
 closeTimer = setTimeout(() => {
-if (popover.matches(":popover-open")) popover.hidePopover();
+if (isOpen()) popover.hidePopover();
 }, 120);
 };
-trigger.addEventListener("pointerenter", open);
-trigger.addEventListener("pointerleave", scheduleClose);
-popover.addEventListener("pointerenter", open);
-popover.addEventListener("pointerleave", scheduleClose);
+for (const target of [trigger, popover]) {
+target.addEventListener("pointerenter", openOnHover);
+target.addEventListener("pointerleave", scheduleClose);
 }
+wrapper.addEventListener("focusout", (event) => {
+if (!isOpen() || !event.relatedTarget) return;
+if (!wrapper.contains(event.relatedTarget)) popover.hidePopover();
+});
+popover.addEventListener("toggle", (event) => {
+trigger.setAttribute("aria-expanded", String(event.newState === "open"));
+});
+}
+const rootDataset = document.documentElement.dataset;
 const logoLink = document.querySelector(".logo-link");
 const logoDots = logoLink ? [...logoLink.querySelectorAll(".logo-dot")] : [];
 if (logoLink && logoDots.length) {
-const triggerLogoBounce = ({ restart = false } = {}) => {
-if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+const replayLogoBounce = ({ restart = false } = {}) => {
+if (reducedMotionQuery.matches) return;
 if (restart) {
-delete document.documentElement.dataset.logoIntro;
+delete rootDataset.logoIntro;
 for (const dot of logoDots) dot.classList.remove("is-bouncing");
-} else if (document.documentElement.dataset.logoIntro) {
+} else if (rootDataset.logoIntro) {
 return;
 }
 for (const dot of logoDots) {
@@ -318,39 +344,66 @@ dot.classList.add("is-bouncing");
 for (const dot of logoDots) {
 dot.addEventListener("animationend", () => {
 dot.classList.remove("is-bouncing");
-delete document.documentElement.dataset.logoIntro;
+delete rootDataset.logoIntro;
 });
 }
-logoLink.addEventListener("pointerenter", (e) => {
-if (e.pointerType !== "mouse") return;
-triggerLogoBounce();
+logoLink.addEventListener("pointerenter", (event) => {
+if (event.pointerType === "mouse") replayLogoBounce();
 });
-document.addEventListener("themechange", () => {
-triggerLogoBounce({ restart: true });
+document.addEventListener("themechange", () => replayLogoBounce({ restart: true }));
+}
+const HEADER_CLEARANCE = 80;
+const BOTTOM_CLEARANCE = 84;
+document.addEventListener("focusin", (event) => {
+const focusedBtn = event.target.closest?.(".media-zoom-btn, .video-toggle-btn");
+if (!focusedBtn) return;
+requestAnimationFrame(() => {
+if (document.activeElement !== focusedBtn || !focusedBtn.matches(":focus-visible")) return;
+const frame = focusedBtn.closest(".video-frame, .media-frame, .row-media") || focusedBtn;
+const bounds = frame.getBoundingClientRect();
+if (bounds.top < HEADER_CLEARANCE || bounds.bottom > innerHeight - BOTTOM_CLEARANCE) {
+const fitsViewport = bounds.height <= innerHeight - HEADER_CLEARANCE - BOTTOM_CLEARANCE;
+frame.scrollIntoView({
+block: fitsViewport ? "center" : "start",
+behavior: reducedMotionQuery.matches ? "auto" : "smooth",
 });
 }
+});
+});
 const videos = [...document.querySelectorAll("video[autoplay]")];
 if (videos.length) {
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (reducedMotion) {
-for (const v of videos) {
-v.removeAttribute("autoplay");
-v.controls = true;
-v.pause();
-}
+const setVideoPaused = (video, toggleBtn, paused) => {
+if (paused) {
+video.dataset.userPaused = "1";
+video.pause();
 } else {
+delete video.dataset.userPaused;
+video.play().catch(() => {});
+}
+if (!toggleBtn) return;
+const action = paused ? "Play" : "Pause";
+toggleBtn.textContent = action;
+toggleBtn.setAttribute("aria-pressed", String(paused));
+toggleBtn.setAttribute("aria-label", `${action} video: ${video.getAttribute("aria-label") || "demo"}`);
+};
 const observer = new IntersectionObserver(
 (entries) => {
-for (const entry of entries) {
-if (entry.isIntersecting) {
-entry.target.play().catch(() => {});
-} else {
-entry.target.pause();
-}
+for (const { isIntersecting, target: video } of entries) {
+if (isIntersecting && !video.dataset.userPaused) video.play().catch(() => {});
+else video.pause();
 }
 },
 { threshold: 0.1 }
 );
-for (const v of videos) observer.observe(v);
+for (const video of videos) {
+const toggleBtn = video.closest(".video-frame")?.querySelector("[data-video-toggle]");
+if (reducedMotionQuery.matches) {
+video.removeAttribute("autoplay");
+setVideoPaused(video, toggleBtn, true);
+}
+toggleBtn?.addEventListener("click", () => {
+setVideoPaused(video, toggleBtn, !video.dataset.userPaused);
+});
+observer.observe(video);
 }
 }

@@ -1,88 +1,81 @@
-class ImageLightbox extends HTMLElement {
+import { BaseElement, reducedMotionQuery } from "./dom.js";
+
+class ImageLightbox extends BaseElement {
   connectedCallback() {
-    this.dialog = this.querySelector("dialog");
-    this.stage = this.querySelector("[data-lightbox-stage]");
-    this.closeBtn = this.querySelector("[data-lightbox-close]");
-    this.prevBtn = this.querySelector("[data-lightbox-prev]");
-    this.nextBtn = this.querySelector("[data-lightbox-next]");
+    this.dialog = this.query("dialog");
+    this.stage = this.query("[data-lightbox-stage]");
+    this.status = this.query("[data-lightbox-status]");
+    this.closeBtn = this.query("[data-lightbox-close]");
+    this.prevBtn = this.query("[data-lightbox-prev]");
+    this.nextBtn = this.query("[data-lightbox-next]");
     if (!this.dialog || !this.stage) return;
 
     this.items = [];
     this.index = 0;
+    const listenerOptions = this.connectListeners();
 
-    this.onDocClick = (event) => {
-      const target = event.target.closest(
-        "[data-lightbox-src], .gallery-slide-btn, .media-zoom-btn"
-      );
-      if (!target) return;
-
-      const mediaEl = target.hasAttribute("data-lightbox-src")
-        ? target
-        : target.querySelector("[data-lightbox-src]");
-      if (!mediaEl) return;
-
-      event.preventDefault();
-      this.openFor(mediaEl);
-    };
-
-    this.onCloseClick = () => this.dialog.close();
-    this.onPrevClick = () => this.step(-1);
-    this.onNextClick = () => this.step(1);
-
-    this.onBackdropClick = (event) => {
-      if (event.target === this.dialog || event.target === this.stage) {
-        this.dialog.close();
-      }
-    };
-
-    this.onKeyDown = (event) => {
-      if (!this.dialog.open || this.items.length <= 1) return;
-      if (event.key === "ArrowLeft") {
+    document.addEventListener(
+      "click",
+      (event) => {
+        const trigger = event.target.closest("[data-lightbox-src], .gallery-slide-btn, .media-zoom-btn");
+        const mediaEl = trigger?.hasAttribute("data-lightbox-src")
+          ? trigger
+          : trigger?.querySelector("[data-lightbox-src]");
+        if (!mediaEl) return;
         event.preventDefault();
-        this.step(-1);
-      } else if (event.key === "ArrowRight") {
-        event.preventDefault();
-        this.step(1);
-      }
-    };
+        this.openFor(mediaEl);
+      },
+      listenerOptions
+    );
 
-    this.onDialogClose = () => {
-      this.stage.replaceChildren();
-      this.items = [];
-    };
-
-    document.addEventListener("click", this.onDocClick);
-    this.closeBtn?.addEventListener("click", this.onCloseClick);
-    this.prevBtn?.addEventListener("click", this.onPrevClick);
-    this.nextBtn?.addEventListener("click", this.onNextClick);
-    this.dialog.addEventListener("click", this.onBackdropClick);
-    this.dialog.addEventListener("keydown", this.onKeyDown);
-    this.dialog.addEventListener("close", this.onDialogClose);
-  }
-
-  disconnectedCallback() {
-    document.removeEventListener("click", this.onDocClick);
-    this.closeBtn?.removeEventListener("click", this.onCloseClick);
-    this.prevBtn?.removeEventListener("click", this.onPrevClick);
-    this.nextBtn?.removeEventListener("click", this.onNextClick);
-    this.dialog?.removeEventListener("click", this.onBackdropClick);
-    this.dialog?.removeEventListener("keydown", this.onKeyDown);
-    this.dialog?.removeEventListener("close", this.onDialogClose);
+    this.closeBtn?.addEventListener("click", () => this.dialog.close(), listenerOptions);
+    this.prevBtn?.addEventListener("click", () => this.step(-1), listenerOptions);
+    this.nextBtn?.addEventListener("click", () => this.step(1), listenerOptions);
+    this.dialog.addEventListener(
+      "click",
+      (event) => {
+        if (event.target === this.dialog || event.target === this.stage) this.dialog.close();
+      },
+      listenerOptions
+    );
+    this.dialog.addEventListener(
+      "keydown",
+      (event) => {
+        if (!this.dialog.open || this.items.length <= 1) return;
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault();
+          this.step(event.key === "ArrowLeft" ? -1 : 1);
+        }
+      },
+      listenerOptions
+    );
+    this.dialog.addEventListener(
+      "close",
+      () => {
+        this.stage.replaceChildren();
+        if (this.status) this.status.textContent = "";
+        this.items = [];
+        this.triggerElement?.focus?.();
+        this.triggerElement = null;
+      },
+      listenerOptions
+    );
   }
 
   openFor(mediaEl) {
+    this.triggerElement = mediaEl.closest("button") || document.activeElement;
     const group = mediaEl.dataset.lightboxGroup;
     this.items = group
       ? [...document.querySelectorAll(`[data-lightbox-group="${CSS.escape(group)}"]`)]
       : [mediaEl];
     this.index = Math.max(0, this.items.indexOf(mediaEl));
 
-    const multi = this.items.length > 1;
-    if (this.prevBtn) this.prevBtn.hidden = !multi;
-    if (this.nextBtn) this.nextBtn.hidden = !multi;
+    const hasMultiple = this.items.length > 1;
+    if (this.prevBtn) this.prevBtn.hidden = !hasMultiple;
+    if (this.nextBtn) this.nextBtn.hidden = !hasMultiple;
 
+    if (!this.dialog.open) this.dialog.showModal();
     this.renderCurrent();
-    this.dialog.showModal();
   }
 
   step(delta) {
@@ -95,35 +88,40 @@ class ImageLightbox extends HTMLElement {
     const item = this.items[this.index];
     if (!item) return;
 
-    if (item.dataset.lightboxType === "video") {
-      const video = document.createElement("video");
-      video.controls = true;
-      video.autoplay = true;
-      video.loop = true;
-      video.muted = true;
-      video.playsInline = true;
-      if (item.dataset.lightboxPoster) video.poster = item.dataset.lightboxPoster;
-      if (item.dataset.lightboxAlt) video.setAttribute("aria-label", item.dataset.lightboxAlt);
+    const mediaData = item.dataset;
+    const alt = mediaData.lightboxAlt || item.getAttribute("alt") || "";
+    if (this.status) {
+      this.status.textContent =
+        this.items.length > 1
+          ? `Item ${this.index + 1} of ${this.items.length}${alt ? `: ${alt}` : ""}`
+          : alt;
+    }
 
-      if (item.dataset.lightboxWebm) {
-        const srcWebm = document.createElement("source");
-        srcWebm.src = item.dataset.lightboxWebm;
-        srcWebm.type = "video/webm";
-        video.append(srcWebm);
+    if (mediaData.lightboxType === "video") {
+      const video = Object.assign(document.createElement("video"), {
+        controls: true,
+        autoplay: !reducedMotionQuery.matches,
+        loop: true,
+        muted: true,
+        playsInline: true,
+      });
+      if (mediaData.lightboxPoster) video.poster = mediaData.lightboxPoster;
+      if (alt) video.setAttribute("aria-label", alt);
+
+      for (const [src, type] of [
+        [mediaData.lightboxWebm, "video/webm"],
+        [mediaData.lightboxSrc, "video/mp4"],
+      ]) {
+        if (src) video.append(Object.assign(document.createElement("source"), { src, type }));
       }
-      const srcMp4 = document.createElement("source");
-      srcMp4.src = item.dataset.lightboxSrc;
-      srcMp4.type = "video/mp4";
-      video.append(srcMp4);
 
       this.stage.replaceChildren(video);
       return;
     }
 
-    const img = document.createElement("img");
-    img.src = item.dataset.lightboxSrc;
-    img.alt = item.getAttribute("alt") || "";
-    this.stage.replaceChildren(img);
+    this.stage.replaceChildren(
+      Object.assign(document.createElement("img"), { src: mediaData.lightboxSrc, alt })
+    );
   }
 }
 

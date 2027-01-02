@@ -1,16 +1,18 @@
 import {
   escapeHtml,
   icon,
+  isVideoMedia,
   renderBadgeIcons,
   renderImage,
   renderMedia,
+  renderNewTabHint,
 } from "./html.mjs";
 
 export function renderExternalButton(href, label, extraClass = "") {
   const cls = ["try-app-button", extraClass].filter(Boolean).join(" ");
   return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="${cls}">
   <span>${escapeHtml(label)}</span>
-  ${icon("icon-new-window", { className: "new-window-icon", width: 10, height: 10 })}
+  ${renderNewTabHint(10)}
 </a>`;
 }
 
@@ -154,6 +156,17 @@ export function renderTwoColRequirements(title, colOne, colTwo) {
 </section>`;
 }
 
+function renderZoomableMedia(slug, alt, mediaOpts) {
+  const zoomBtn = `<button type="button" class="media-zoom-btn" aria-label="View ${escapeHtml(alt)} larger">
+      ${renderMedia(slug, alt, mediaOpts)}
+    </button>`;
+  if (!isVideoMedia(slug)) return zoomBtn;
+  return `<div class="video-frame">
+    ${zoomBtn}
+    <button type="button" class="video-toggle-btn" data-video-toggle aria-pressed="false" aria-label="Pause video: ${escapeHtml(alt)}">Pause</button>
+  </div>`;
+}
+
 export function renderMediaSection(
   title,
   { paragraphs = [], media, alt, mobile = false, groupId }
@@ -169,13 +182,11 @@ export function renderMediaSection(
   <h2>${escapeHtml(title)}</h2>
   ${prose}
   <div class="media-frame${mobile ? " is-mobile-frame" : ""}">
-    <button type="button" class="media-zoom-btn" aria-label="View ${escapeHtml(alt)} larger">
-      ${renderMedia(media, alt, {
-        className: mediaCls,
-        sizes: mobile ? "277px" : "(max-width: 800px) calc(100vw - 32px), 738px",
-        lightboxGroup: groupId || `single-${media}`,
-      })}
-    </button>
+    ${renderZoomableMedia(media, alt, {
+      className: mediaCls,
+      sizes: mobile ? "277px" : "(max-width: 800px) calc(100vw - 32px), 738px",
+      lightboxGroup: groupId || `single-${media}`,
+    })}
   </div>
 </section>`;
 }
@@ -186,13 +197,11 @@ export function renderMultiMediaSection(title, items) {
       (item) => `<div class="multi-media-item">
     <p>${escapeHtml(item.paragraph)}</p>
     <div class="media-frame">
-      <button type="button" class="media-zoom-btn" aria-label="View ${escapeHtml(item.alt)} larger">
-        ${renderMedia(item.media, item.alt, {
-          className: "zoomable-media",
-          sizes: "(max-width: 800px) calc(100vw - 32px), 738px",
-          lightboxGroup: `single-${item.media}`,
-        })}
-      </button>
+      ${renderZoomableMedia(item.media, item.alt, {
+        className: "zoomable-media",
+        sizes: "(max-width: 800px) calc(100vw - 32px), 738px",
+        lightboxGroup: `single-${item.media}`,
+      })}
     </div>
   </div>`
     )
@@ -214,13 +223,11 @@ export function renderSideBySideSection(title, { paragraph, media, alt }) {
     </div>
   </div>
   <div class="row-media">
-    <button type="button" class="media-zoom-btn" aria-label="View ${escapeHtml(alt)} larger">
-      ${renderMedia(media, alt, {
-        className: "zoomable-media prototype-media",
-        sizes: "(max-width: 500px) 320px, 229px",
-        lightboxGroup: `single-${media}`,
-      })}
-    </button>
+    ${renderZoomableMedia(media, alt, {
+      className: "zoomable-media prototype-media",
+      sizes: "(max-width: 500px) 320px, 229px",
+      lightboxGroup: `single-${media}`,
+    })}
   </div>
 </section>`;
 }
@@ -260,13 +267,13 @@ export function renderGallerySection(
     ${prose}
   </div>
   <scroll-carousel class="carousel gallery-carousel ${isWeb ? "is-web" : "is-mobile"}">
-    <button type="button" class="carousel-btn carousel-prev" data-carousel-prev aria-label="Previous screenshot" hidden>
+    <button type="button" class="carousel-btn carousel-prev" data-carousel-prev aria-label="Previous screenshot in ${escapeHtml(title)}" hidden>
       ${icon("icon-arrow-left", { className: "arrow-icon", width: 14, height: 22 })}
     </button>
     <div class="carousel-track gallery-track" data-carousel-track>
       ${cards}
     </div>
-    <button type="button" class="carousel-btn carousel-next" data-carousel-next aria-label="Next screenshot" hidden>
+    <button type="button" class="carousel-btn carousel-next" data-carousel-next aria-label="Next screenshot in ${escapeHtml(title)}" hidden>
       ${icon("icon-arrow-right", { className: "arrow-icon", width: 14, height: 22 })}
     </button>
   </scroll-carousel>
@@ -308,7 +315,7 @@ export function renderProjectsCarousel(
           : "354px";
 
       return `<a href="${p.href}" class="project-card ${isMoreCoding ? "is-more-coding" : isCoding ? "is-coding" : "is-design"}">
-        <div class="project-card-media">
+        <div class="project-card-media" aria-hidden="true">
           ${renderImage(imgSlug, p.cardImageAlt, {
             className: "project-card-img",
             sizes: imgSizes,
@@ -330,16 +337,18 @@ export function renderProjectsCarousel(
     ? `\n  <p class="section-subtitle">${escapeHtml(subtitle)}</p>`
     : "";
 
+  const itemLabel = isCoding ? "coding project" : "design project";
+
   return `<section class="projects-carousel-section${spacedTop ? " has-top-space" : ""}">
   <h2 class="section-heading">${escapeHtml(title)}</h2>${subtitleHtml}
   <scroll-carousel class="carousel projects-carousel ${isCoding ? "is-coding" : "is-design"}">
-    <button type="button" class="carousel-btn carousel-prev" data-carousel-prev aria-label="Previous project" hidden>
+    <button type="button" class="carousel-btn carousel-prev" data-carousel-prev aria-label="Previous ${itemLabel}" hidden>
       ${icon("icon-arrow-left", { className: "arrow-icon", width: 14, height: 22 })}
     </button>
     <div class="carousel-track projects-track" data-carousel-track>
       ${cards}
     </div>
-    <button type="button" class="carousel-btn carousel-next" data-carousel-next aria-label="Next project" hidden>
+    <button type="button" class="carousel-btn carousel-next" data-carousel-next aria-label="Next ${itemLabel}" hidden>
       ${icon("icon-arrow-right", { className: "arrow-icon", width: 14, height: 22 })}
     </button>
   </scroll-carousel>

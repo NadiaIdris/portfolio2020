@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { access, readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
+import { gzipSync } from "node:zlib";
 import { buildSite } from "../build.mjs";
 
 const ROOT = process.cwd();
@@ -89,9 +90,68 @@ test("every HTML page passes semantics, security, internal link, and media check
     assert.doesNotMatch(html, /\[object Object\]/, `${route}: found [object Object]`);
     assert.doesNotMatch(html, />\s*undefined\s*</, `${route}: found undefined text`);
 
-    // Single H1 per page
+    // Single H1 per page & core landmarks / accessibility checks
     const h1Count = (html.match(/<h1[\s>]/g) || []).length;
     assert.equal(h1Count, 1, `${route}: expected exactly 1 <h1>, got ${h1Count}`);
+    assert.match(html, /<html lang="en">/, `${route}: missing lang attribute on <html>`);
+    assert.match(html, /<a class="skip-link" href="#main-content">/, `${route}: missing skip link`);
+    assert.match(html, /<main id="main-content" tabindex="-1">/, `${route}: missing focusable <main> landmark`);
+    assert.match(html, /<nav\b[^>]*aria-label="[^"]+"/, `${route}: <nav> missing aria-label`);
+    assert.doesNotMatch(html, /aria-haspopup="menu"/, `${route}: avoid aria-haspopup="menu" on non-menu disclosure popovers`);
+
+    for (const m of html.matchAll(/<button\b([^>]*popovertarget="[^"]+"[^>]*)>/g)) {
+      assert.match(m[1], /\baria-expanded="(?:true|false)"/, `${route}: popover trigger missing aria-expanded`);
+      assert.match(m[1], /\baria-controls="[^"]+"/, `${route}: popover trigger missing aria-controls`);
+    }
+
+    const autoplayVideos = [...html.matchAll(/<video\b([^>]*\bautoplay\b[^>]*)>/g)];
+    for (const m of autoplayVideos) {
+      assert.match(m[1], /\btabindex="-1"/, `${route}: inline autoplay <video> inside zoom button must have tabindex="-1"`);
+    }
+    const videoToggles = (html.match(/\bdata-video-toggle\b/g) || []).length;
+    assert.equal(
+      videoToggles,
+      autoplayVideos.length,
+      `${route}: every autoplay <video> (${autoplayVideos.length}) must have a Pause/Play control (${videoToggles})`
+    );
+
+    // Contact pill copy label & new-tab screen-reader hints
+    assert.match(
+      html,
+      /class="contact-strip-copy"[^>]*aria-label="Copy email address"/,
+      `${route}: contact-strip-copy missing descriptive aria-label`
+    );
+    const newWindowIcons = (html.match(/#icon-new-window/g) || []).length;
+    const newTabHints = (html.match(/<span class="sr-only"> \(opens in a new tab\)<\/span>/g) || []).length;
+    assert.equal(
+      newTabHints,
+      newWindowIcons,
+      `${route}: every icon-new-window (${newWindowIcons}) must pair with sr-only new-tab hint (${newTabHints})`
+    );
+
+    // Lightbox live status region when lightbox is rendered
+    if (html.includes('id="lightbox-dialog"')) {
+      assert.match(
+        html,
+        /data-lightbox-status[^>]*aria-live="polite"/,
+        `${route}: lightbox dialog missing aria-live status region`
+      );
+    }
+
+    // Project cards hide decorative media wrapper to avoid double-announcing title
+    for (const m of html.matchAll(/<div\b([^>]*class="project-card-media"[^>]*)>/g)) {
+      assert.match(m[1], /\baria-hidden="true"/, `${route}: project-card-media should be aria-hidden`);
+    }
+
+    // Carousel Prev/Next button labels must be unique per page
+    const carouselLabels = [
+      ...html.matchAll(/<button\b[^>]*data-carousel-(?:prev|next)[^>]*aria-label="([^"]+)"/g),
+    ].map((m) => m[1]);
+    assert.equal(
+      new Set(carouselLabels).size,
+      carouselLabels.length,
+      `${route}: duplicate carousel button aria-labels: ${carouselLabels.join(", ")}`
+    );
 
     // All internal href/src/poster links resolve in docs/
     for (const m of html.matchAll(/(?:href|src|poster)="(\/[^"]*)"/g)) {
@@ -158,11 +218,25 @@ test("zero npm dependencies and strict asset size budgets", async () => {
 
   const jsFiles = await walkFiles(path.join(DOCS, "assets/scripts"));
   let totalJs = 0;
-  for (const f of jsFiles) totalJs += (await stat(f)).size;
-  assert.ok(totalJs < 12 * 1024, `Total JS (${totalJs}B) exceeded 12KB budget`);
+  let totalJsGzip = 0;
+  for (const f of jsFiles) {
+    const buf = await readFile(f);
+    totalJs += buf.length;
+    totalJsGzip += gzipSync(buf).length;
+  }
+  assert.ok(totalJs < 15 * 1024, `Total raw JS (${totalJs}B) exceeded 15KB budget`);
+  assert.ok(totalJsGzip < 4 * 1024, `Total gzipped JS (${totalJsGzip}B) exceeded 4KB wire budget`);
 
-  const cssSize = (await stat(path.join(DOCS, "assets/styles.css"))).size;
+  const cssContent = await readFile(path.join(DOCS, "assets/styles.css"), "utf8");
+  const cssSize = Buffer.byteLength(cssContent, "utf8");
   assert.ok(cssSize < 35 * 1024, `Total CSS (${cssSize}B) exceeded 35KB budget`);
+
+  // CSS accessibility invariants
+  assert.match(cssContent, /:focus-visible\{outline:2px solid var\(--color-focus-ring\)/, "Missing high-contrast focus ring token");
+  assert.match(cssContent, /scroll-padding-block:calc\(var\(--app-bar-height\) \+ 16px\) 84px/, "Missing scroll-padding-block for sticky header/contact pill");
+  assert.match(cssContent, /@media \(forced-colors:active\)\{[^}]*color:CanvasText/, "Missing forced-colors fallback for gradient hero text");
+  assert.match(cssContent, /\.carousel-track\{[^}]*padding-block:6px/, "Missing carousel track focus-ring padding");
+  assert.match(cssContent, /@media \(prefers-reduced-motion:reduce\)\{@view-transition\{navigation:none\}/, "Missing reduced-motion view-transition disable");
 
   const fontFiles = await walkFiles(path.join(DOCS, "assets/fonts"));
   let totalFonts = 0;

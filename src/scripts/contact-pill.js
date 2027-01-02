@@ -1,20 +1,15 @@
-class ContactPill extends HTMLElement {
+import { BaseElement } from "./dom.js";
+
+class ContactPill extends BaseElement {
   connectedCallback() {
-    this.content = this.querySelector("[data-pill-content]");
-    this.collapseBtn = this.querySelector("[data-pill-collapse]");
-    this.expandBtn = this.querySelector("[data-pill-expand]");
-    if (!this.content || !this.collapseBtn || !this.expandBtn) return;
+    this.content = this.query("[data-pill-content]");
+    this.collapseBtn = this.query("[data-pill-collapse]");
+    this.expandBtn = this.query("[data-pill-expand]");
+    if (![this.content, this.collapseBtn, this.expandBtn].every(Boolean)) return;
 
-    this.onCollapse = () => this.setCollapsed(true);
-    this.onExpand = () => this.setCollapsed(false);
-
-    this.collapseBtn.addEventListener("click", this.onCollapse);
-    this.expandBtn.addEventListener("click", this.onExpand);
-  }
-
-  disconnectedCallback() {
-    this.collapseBtn?.removeEventListener("click", this.onCollapse);
-    this.expandBtn?.removeEventListener("click", this.onExpand);
+    const listenerOptions = this.connectListeners();
+    this.collapseBtn.addEventListener("click", () => this.setCollapsed(true), listenerOptions);
+    this.expandBtn.addEventListener("click", () => this.setCollapsed(false), listenerOptions);
   }
 
   setCollapsed(collapsed) {

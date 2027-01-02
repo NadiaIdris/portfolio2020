@@ -39,7 +39,8 @@
           type="button"
           class="nav-link nav-trigger nav-trigger-code"
           popovertarget="code-dropdown"
-          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="code-dropdown"
         >Code<svg class="nav-chevron" width="10" height="10" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-chevron-down"></use></svg></button>
         <div id="code-dropdown" popover class="nav-popover nav-popover-code">
           <div class="nav-popover-arrow" aria-hidden="true"></div>
@@ -69,7 +70,8 @@
           type="button"
           class="nav-link nav-trigger nav-trigger-designs nav-selected"
           popovertarget="designs-dropdown"
-          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="designs-dropdown"
         >Designs<svg class="nav-chevron" width="10" height="10" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-chevron-down"></use></svg></button>
         <div id="designs-dropdown" popover class="nav-popover nav-popover-designs">
           <div class="nav-popover-arrow" aria-hidden="true"></div>
@@ -119,8 +121,8 @@
         href="https://github.com/NadiaIdris/portfolio2020"
         target="_blank"
         rel="noopener noreferrer"
-        title="Nadia Idris GitHub page"
-        aria-label="Nadia Idris GitHub repository"
+        title="Nadia Idris portfolio GitHub repository"
+        aria-label="Nadia Idris portfolio GitHub repository"
         class="nav-github-link"
       >
         <svg class="github-logo" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-github"></use></svg>
@@ -128,7 +130,7 @@
     </div>
   </div>
 </header>
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <article class="project-page">
   <section class="project-header">
   <h1>Universal Android Music Player</h1>
@@ -161,12 +163,15 @@
   <h2>End result</h2>
   
   <div class="media-frame is-mobile-frame">
+    <div class="video-frame">
     <button type="button" class="media-zoom-btn" aria-label="View UAMP high fidelity prototype larger">
-      <video class="zoomable-media mobile-centered-media" width="634" height="1132" poster="/assets/videos/uamp-prototype-poster.webp" preload="none" autoplay loop muted playsinline aria-label="UAMP high fidelity prototype" data-lightbox-src="/assets/videos/uamp-prototype.mp4" data-lightbox-webm="/assets/videos/uamp-prototype.webm" data-lightbox-poster="/assets/videos/uamp-prototype-poster.webp" data-lightbox-type="video" data-lightbox-alt="UAMP high fidelity prototype" data-lightbox-group="uamp-end-result">
+      <video class="zoomable-media mobile-centered-media" width="634" height="1132" poster="/assets/videos/uamp-prototype-poster.webp" preload="none" autoplay loop muted playsinline tabindex="-1" aria-label="UAMP high fidelity prototype" data-lightbox-src="/assets/videos/uamp-prototype.mp4" data-lightbox-webm="/assets/videos/uamp-prototype.webm" data-lightbox-poster="/assets/videos/uamp-prototype-poster.webp" data-lightbox-type="video" data-lightbox-alt="UAMP high fidelity prototype" data-lightbox-group="uamp-end-result">
   <source src="/assets/videos/uamp-prototype.webm" type="video/webm">
   <source src="/assets/videos/uamp-prototype.mp4" type="video/mp4">
 </video>
     </button>
+    <button type="button" class="video-toggle-btn" data-video-toggle aria-pressed="false" aria-label="Pause video: UAMP high fidelity prototype">Pause</button>
+  </div>
   </div>
 </section>
   <section class="project-section">
@@ -225,12 +230,15 @@
     </div>
   </div>
   <div class="row-media">
+    <div class="video-frame">
     <button type="button" class="media-zoom-btn" aria-label="View UAMP low fidelity prototype larger">
-      <video class="zoomable-media prototype-media" width="634" height="1092" poster="/assets/videos/uamp-low-fidelity-prototype-poster.webp" preload="none" autoplay loop muted playsinline aria-label="UAMP low fidelity prototype" data-lightbox-src="/assets/videos/uamp-low-fidelity-prototype.mp4" data-lightbox-webm="/assets/videos/uamp-low-fidelity-prototype.webm" data-lightbox-poster="/assets/videos/uamp-low-fidelity-prototype-poster.webp" data-lightbox-type="video" data-lightbox-alt="UAMP low fidelity prototype" data-lightbox-group="single-uamp-low-fidelity-prototype">
+      <video class="zoomable-media prototype-media" width="634" height="1092" poster="/assets/videos/uamp-low-fidelity-prototype-poster.webp" preload="none" autoplay loop muted playsinline tabindex="-1" aria-label="UAMP low fidelity prototype" data-lightbox-src="/assets/videos/uamp-low-fidelity-prototype.mp4" data-lightbox-webm="/assets/videos/uamp-low-fidelity-prototype.webm" data-lightbox-poster="/assets/videos/uamp-low-fidelity-prototype-poster.webp" data-lightbox-type="video" data-lightbox-alt="UAMP low fidelity prototype" data-lightbox-group="single-uamp-low-fidelity-prototype">
   <source src="/assets/videos/uamp-low-fidelity-prototype.webm" type="video/webm">
   <source src="/assets/videos/uamp-low-fidelity-prototype.mp4" type="video/mp4">
 </video>
     </button>
+    <button type="button" class="video-toggle-btn" data-video-toggle aria-pressed="false" aria-label="Pause video: UAMP low fidelity prototype">Pause</button>
+  </div>
   </div>
 </section>
   <section class="project-section project-section-row">
@@ -252,7 +260,7 @@
     <div class="prose gallery-prose"><p>The high fidelity mockup was delivered to the engineering team, so they could start implementation.</p></div>
   </div>
   <scroll-carousel class="carousel gallery-carousel is-mobile">
-    <button type="button" class="carousel-btn carousel-prev" data-carousel-prev aria-label="Previous screenshot" hidden>
+    <button type="button" class="carousel-btn carousel-prev" data-carousel-prev aria-label="Previous screenshot in High fidelity mockups" hidden>
       <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-left"></use></svg>
     </button>
     <div class="carousel-track gallery-track" data-carousel-track>
@@ -278,7 +286,7 @@
       <img src="/assets/images/uamp-empty-state.webp" alt="Empty state" width="822" height="1462" class="gallery-image gallery-image-mobile zoomable-media" loading="lazy" decoding="async" data-lightbox-src="/assets/images/uamp-empty-state.webp" data-lightbox-type="image" data-lightbox-group="uamp-mobile-gallery" data-lightbox-index="6">
     </button>
     </div>
-    <button type="button" class="carousel-btn carousel-next" data-carousel-next aria-label="Next screenshot" hidden>
+    <button type="button" class="carousel-btn carousel-next" data-carousel-next aria-label="Next screenshot in High fidelity mockups" hidden>
       <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-right"></use></svg>
     </button>
   </scroll-carousel>
@@ -291,12 +299,15 @@
     </div>
   </div>
   <div class="row-media">
+    <div class="video-frame">
     <button type="button" class="media-zoom-btn" aria-label="View UAMP high fidelity prototype larger">
-      <video class="zoomable-media prototype-media" width="634" height="1132" poster="/assets/videos/uamp-prototype-poster.webp" preload="none" autoplay loop muted playsinline aria-label="UAMP high fidelity prototype" data-lightbox-src="/assets/videos/uamp-prototype.mp4" data-lightbox-webm="/assets/videos/uamp-prototype.webm" data-lightbox-poster="/assets/videos/uamp-prototype-poster.webp" data-lightbox-type="video" data-lightbox-alt="UAMP high fidelity prototype" data-lightbox-group="single-uamp-prototype">
+      <video class="zoomable-media prototype-media" width="634" height="1132" poster="/assets/videos/uamp-prototype-poster.webp" preload="none" autoplay loop muted playsinline tabindex="-1" aria-label="UAMP high fidelity prototype" data-lightbox-src="/assets/videos/uamp-prototype.mp4" data-lightbox-webm="/assets/videos/uamp-prototype.webm" data-lightbox-poster="/assets/videos/uamp-prototype-poster.webp" data-lightbox-type="video" data-lightbox-alt="UAMP high fidelity prototype" data-lightbox-group="single-uamp-prototype">
   <source src="/assets/videos/uamp-prototype.webm" type="video/webm">
   <source src="/assets/videos/uamp-prototype.mp4" type="video/mp4">
 </video>
     </button>
+    <button type="button" class="video-toggle-btn" data-video-toggle aria-pressed="false" aria-label="Pause video: UAMP high fidelity prototype">Pause</button>
+  </div>
   </div>
 </section>
 </article>
@@ -304,12 +315,12 @@
 <section class="projects-carousel-section has-top-space">
   <h2 class="section-heading">More design projects</h2>
   <scroll-carousel class="carousel projects-carousel is-design">
-    <button type="button" class="carousel-btn carousel-prev" data-carousel-prev aria-label="Previous project" hidden>
+    <button type="button" class="carousel-btn carousel-prev" data-carousel-prev aria-label="Previous design project" hidden>
       <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-left"></use></svg>
     </button>
     <div class="carousel-track projects-track" data-carousel-track>
       <a href="/projects/truckx/" class="project-card is-design">
-        <div class="project-card-media">
+        <div class="project-card-media" aria-hidden="true">
           <img src="/assets/images/truckx-708x708.webp" alt="TruckX image" width="708" height="708" class="project-card-img" loading="lazy" decoding="async">
         </div>
         <div class="project-card-meta">
@@ -321,7 +332,7 @@
         </div>
       </a>
       <a href="/projects/abbey-road-studios/" class="project-card is-design">
-        <div class="project-card-media">
+        <div class="project-card-media" aria-hidden="true">
           <img src="/assets/images/abbey-road-studios-708x708.webp" alt="Abbey Road Studios image" width="708" height="708" class="project-card-img" loading="lazy" decoding="async">
         </div>
         <div class="project-card-meta">
@@ -333,7 +344,7 @@
         </div>
       </a>
       <a href="/projects/inmusik/" class="project-card is-design">
-        <div class="project-card-media">
+        <div class="project-card-media" aria-hidden="true">
           <img src="/assets/images/inmusik-708x708.webp" alt="Inmusik" width="708" height="708" class="project-card-img" loading="lazy" decoding="async">
         </div>
         <div class="project-card-meta">
@@ -345,7 +356,7 @@
         </div>
       </a>
       <a href="/projects/wholeworldband/" class="project-card is-design">
-        <div class="project-card-media">
+        <div class="project-card-media" aria-hidden="true">
           <img src="/assets/images/wwb-708x708.webp" alt="WholeWorldBand" width="708" height="708" class="project-card-img" loading="lazy" decoding="async">
         </div>
         <div class="project-card-meta">
@@ -357,7 +368,7 @@
         </div>
       </a>
     </div>
-    <button type="button" class="carousel-btn carousel-next" data-carousel-next aria-label="Next project" hidden>
+    <button type="button" class="carousel-btn carousel-next" data-carousel-next aria-label="Next design project" hidden>
       <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-right"></use></svg>
     </button>
   </scroll-carousel>
@@ -390,7 +401,7 @@
         <span class="contact-pill-email-row">
           <a href="mailto:nadia@fasterlap.com" class="contact-strip-email">nadia@fasterlap.com</a>
           <copy-email data-email="nadia@fasterlap.com">
-            <button type="button" class="contact-strip-copy">
+            <button type="button" class="contact-strip-copy" aria-label="Copy email address">
               <span data-copy-label aria-live="polite">Copy</span>
             </button>
           </copy-email>
@@ -400,10 +411,12 @@
       <a href="https://www.linkedin.com/in/nadiaidris1/" target="_blank" rel="noopener noreferrer" class="contact-strip-btn">
         <span>View my LinkedIn</span>
         <svg class="new-window-icon" width="9" height="9" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-new-window"></use></svg>
+  <span class="sr-only"> (opens in a new tab)</span>
       </a>
       <a href="https://github.com/NadiaIdris" target="_blank" rel="noopener noreferrer" class="contact-strip-btn">
         <span>View my GitHub</span>
         <svg class="new-window-icon" width="9" height="9" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-new-window"></use></svg>
+  <span class="sr-only"> (opens in a new tab)</span>
       </a>
     </div>
   </div>
@@ -416,11 +429,12 @@
     <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close preview">
       <svg class="lightbox-close-icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-close"></use></svg>
     </button>
-    <button type="button" class="lightbox-nav lightbox-prev" data-lightbox-prev aria-label="Previous image" hidden>
+    <button type="button" class="lightbox-nav lightbox-prev" data-lightbox-prev aria-label="Previous item" hidden>
       <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-left"></use></svg>
     </button>
     <div class="lightbox-stage" data-lightbox-stage></div>
-    <button type="button" class="lightbox-nav lightbox-next" data-lightbox-next aria-label="Next image" hidden>
+    <p class="sr-only" data-lightbox-status aria-live="polite"></p>
+    <button type="button" class="lightbox-nav lightbox-next" data-lightbox-next aria-label="Next item" hidden>
       <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-right"></use></svg>
     </button>
   </dialog>

@@ -1,49 +1,54 @@
-class ScrollCarousel extends HTMLElement {
+import { BaseElement, reducedMotionQuery } from "./dom.js";
+
+class ScrollCarousel extends BaseElement {
   connectedCallback() {
-    this.track = this.querySelector("[data-carousel-track]");
-    this.prevBtn = this.querySelector("[data-carousel-prev]");
-    this.nextBtn = this.querySelector("[data-carousel-next]");
-    if (!this.track || !this.prevBtn || !this.nextBtn) return;
+    this.track = this.query("[data-carousel-track]");
+    this.prevBtn = this.query("[data-carousel-prev]");
+    this.nextBtn = this.query("[data-carousel-next]");
+    if (![this.track, this.prevBtn, this.nextBtn].every(Boolean)) return;
+    if (this.track.children.length < 2) return;
 
-    const first = this.track.firstElementChild;
-    const last = this.track.lastElementChild;
-    if (!first || !last || first === last) return;
+    const firstSlide = this.track.firstElementChild;
+    const lastSlide = this.track.lastElementChild;
 
-    this.onPrev = () => this.slide(-1);
-    this.onNext = () => this.slide(1);
-    this.prevBtn.addEventListener("click", this.onPrev);
-    this.nextBtn.addEventListener("click", this.onNext);
+    const listenerOptions = this.connectListeners();
+    this.prevBtn.addEventListener("click", () => this.slide(-1), listenerOptions);
+    this.nextBtn.addEventListener("click", () => this.slide(1), listenerOptions);
 
+    const updateArrowVisibility = (btn, fallbackBtn, shouldHide) => {
+      if (shouldHide && document.activeElement === btn) {
+        (!fallbackBtn.hidden ? fallbackBtn : this.track.querySelector("a, button"))?.focus();
+      }
+      btn.hidden = shouldHide;
+    };
+
+    this.observer?.disconnect();
     this.observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          const fullyVisible = entry.intersectionRatio >= 0.95;
-          if (entry.target === first) {
-            this.prevBtn.hidden = fullyVisible;
-          }
-          if (entry.target === last) {
-            this.nextBtn.hidden = fullyVisible;
-          }
+        for (const { target, intersectionRatio } of entries) {
+          const shouldHide = intersectionRatio >= 0.95;
+          if (target === firstSlide) updateArrowVisibility(this.prevBtn, this.nextBtn, shouldHide);
+          if (target === lastSlide) updateArrowVisibility(this.nextBtn, this.prevBtn, shouldHide);
         }
       },
       { root: this.track, threshold: [0, 0.95, 1] }
     );
 
-    this.observer.observe(first);
-    this.observer.observe(last);
+    this.observer.observe(firstSlide);
+    this.observer.observe(lastSlide);
   }
 
   disconnectedCallback() {
-    this.prevBtn?.removeEventListener("click", this.onPrev);
-    this.nextBtn?.removeEventListener("click", this.onNext);
+    super.disconnectedCallback();
     this.observer?.disconnect();
   }
 
   slide(direction) {
-    const first = this.track.firstElementChild;
+    const firstSlide = this.track.firstElementChild;
     const gap = parseFloat(getComputedStyle(this.track).columnGap) || 25;
-    const step = first ? first.getBoundingClientRect().width + gap : this.track.clientWidth * 0.8;
-    this.track.scrollBy({ left: direction * step, behavior: "smooth" });
+    const step = firstSlide ? firstSlide.getBoundingClientRect().width + gap : this.track.clientWidth * 0.8;
+    const behavior = reducedMotionQuery.matches ? "auto" : "smooth";
+    this.track.scrollBy({ left: direction * step, behavior });
   }
 }
 

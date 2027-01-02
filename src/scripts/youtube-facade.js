@@ -1,29 +1,29 @@
-class YoutubeFacade extends HTMLElement {
+import { BaseElement } from "./dom.js";
+
+class YoutubeFacade extends BaseElement {
   connectedCallback() {
-    this.link = this.querySelector("a");
-    if (!this.link) return;
+    const link = this.query("a");
+    if (!link) return;
 
-    this.onActivate = (event) => {
-      event.preventDefault();
-      const videoId = this.dataset.videoId;
-      if (!videoId) return;
+    link.addEventListener(
+      "click",
+      (event) => {
+        event.preventDefault();
+        const { videoId, title } = this.dataset;
+        if (!videoId) return;
 
-      const iframe = document.createElement("iframe");
-      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
-      iframe.title = this.dataset.title || "YouTube video player";
-      iframe.allow =
-        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-      iframe.allowFullscreen = true;
-      iframe.referrerPolicy = "strict-origin-when-cross-origin";
-
-      this.replaceChildren(iframe);
-    };
-
-    this.link.addEventListener("click", this.onActivate);
-  }
-
-  disconnectedCallback() {
-    this.link?.removeEventListener("click", this.onActivate);
+        const iframe = Object.assign(document.createElement("iframe"), {
+          src: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`,
+          title: title || "YouTube video player",
+          allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+          allowFullscreen: true,
+          referrerPolicy: "strict-origin-when-cross-origin",
+        });
+        this.replaceChildren(iframe);
+        iframe.focus();
+      },
+      this.connectListeners()
+    );
   }
 }
 

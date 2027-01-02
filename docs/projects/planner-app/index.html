@@ -39,7 +39,8 @@
           type="button"
           class="nav-link nav-trigger nav-trigger-code nav-selected"
           popovertarget="code-dropdown"
-          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="code-dropdown"
         >Code<svg class="nav-chevron" width="10" height="10" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-chevron-down"></use></svg></button>
         <div id="code-dropdown" popover class="nav-popover nav-popover-code">
           <div class="nav-popover-arrow" aria-hidden="true"></div>
@@ -69,7 +70,8 @@
           type="button"
           class="nav-link nav-trigger nav-trigger-designs"
           popovertarget="designs-dropdown"
-          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="designs-dropdown"
         >Designs<svg class="nav-chevron" width="10" height="10" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-chevron-down"></use></svg></button>
         <div id="designs-dropdown" popover class="nav-popover nav-popover-designs">
           <div class="nav-popover-arrow" aria-hidden="true"></div>
@@ -119,8 +121,8 @@
         href="https://github.com/NadiaIdris/portfolio2020"
         target="_blank"
         rel="noopener noreferrer"
-        title="Nadia Idris GitHub page"
-        aria-label="Nadia Idris GitHub repository"
+        title="Nadia Idris portfolio GitHub repository"
+        aria-label="Nadia Idris portfolio GitHub repository"
         class="nav-github-link"
       >
         <svg class="github-logo" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-github"></use></svg>
@@ -128,7 +130,7 @@
     </div>
   </div>
 </header>
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <article class="project-page">
   <section class="project-header">
   <h1>Planner App</h1>
@@ -155,34 +157,43 @@
   <div class="multi-media-item">
     <p>Add tasks and sort them by priority or deadline.</p>
     <div class="media-frame">
-      <button type="button" class="media-zoom-btn" aria-label="View Planner app adding and sorting demo larger">
-        <video class="zoomable-media" width="1600" height="938" poster="/assets/videos/planner-app-add-and-sort-tasks-poster.webp" preload="none" autoplay loop muted playsinline aria-label="Planner app adding and sorting demo" data-lightbox-src="/assets/videos/planner-app-add-and-sort-tasks.mp4" data-lightbox-webm="/assets/videos/planner-app-add-and-sort-tasks.webm" data-lightbox-poster="/assets/videos/planner-app-add-and-sort-tasks-poster.webp" data-lightbox-type="video" data-lightbox-alt="Planner app adding and sorting demo" data-lightbox-group="single-planner-app-add-and-sort-tasks">
+      <div class="video-frame">
+    <button type="button" class="media-zoom-btn" aria-label="View Planner app adding and sorting demo larger">
+      <video class="zoomable-media" width="1600" height="938" poster="/assets/videos/planner-app-add-and-sort-tasks-poster.webp" preload="none" autoplay loop muted playsinline tabindex="-1" aria-label="Planner app adding and sorting demo" data-lightbox-src="/assets/videos/planner-app-add-and-sort-tasks.mp4" data-lightbox-webm="/assets/videos/planner-app-add-and-sort-tasks.webm" data-lightbox-poster="/assets/videos/planner-app-add-and-sort-tasks-poster.webp" data-lightbox-type="video" data-lightbox-alt="Planner app adding and sorting demo" data-lightbox-group="single-planner-app-add-and-sort-tasks">
   <source src="/assets/videos/planner-app-add-and-sort-tasks.webm" type="video/webm">
   <source src="/assets/videos/planner-app-add-and-sort-tasks.mp4" type="video/mp4">
 </video>
-      </button>
+    </button>
+    <button type="button" class="video-toggle-btn" data-video-toggle aria-pressed="false" aria-label="Pause video: Planner app adding and sorting demo">Pause</button>
+  </div>
     </div>
   </div>
   <div class="multi-media-item">
     <p>Mark task done and multiple ways to delete a task.</p>
     <div class="media-frame">
-      <button type="button" class="media-zoom-btn" aria-label="View Planner app marking task done demo larger">
-        <video class="zoomable-media" width="1600" height="938" poster="/assets/videos/planner-app-task-done-poster.webp" preload="none" autoplay loop muted playsinline aria-label="Planner app marking task done demo" data-lightbox-src="/assets/videos/planner-app-task-done.mp4" data-lightbox-webm="/assets/videos/planner-app-task-done.webm" data-lightbox-poster="/assets/videos/planner-app-task-done-poster.webp" data-lightbox-type="video" data-lightbox-alt="Planner app marking task done demo" data-lightbox-group="single-planner-app-task-done">
+      <div class="video-frame">
+    <button type="button" class="media-zoom-btn" aria-label="View Planner app marking task done demo larger">
+      <video class="zoomable-media" width="1600" height="938" poster="/assets/videos/planner-app-task-done-poster.webp" preload="none" autoplay loop muted playsinline tabindex="-1" aria-label="Planner app marking task done demo" data-lightbox-src="/assets/videos/planner-app-task-done.mp4" data-lightbox-webm="/assets/videos/planner-app-task-done.webm" data-lightbox-poster="/assets/videos/planner-app-task-done-poster.webp" data-lightbox-type="video" data-lightbox-alt="Planner app marking task done demo" data-lightbox-group="single-planner-app-task-done">
   <source src="/assets/videos/planner-app-task-done.webm" type="video/webm">
   <source src="/assets/videos/planner-app-task-done.mp4" type="video/mp4">
 </video>
-      </button>
+    </button>
+    <button type="button" class="video-toggle-btn" data-video-toggle aria-pressed="false" aria-label="Pause video: Planner app marking task done demo">Pause</button>
+  </div>
     </div>
   </div>
   <div class="multi-media-item">
     <p>Planner app is responsive and has multiple breakpoints to make the design adapt to the viewport size.</p>
     <div class="media-frame">
-      <button type="button" class="media-zoom-btn" aria-label="View Planner app responsive design demo larger">
-        <video class="zoomable-media" width="1600" height="938" poster="/assets/videos/planner-app-responsive-design-poster.webp" preload="none" autoplay loop muted playsinline aria-label="Planner app responsive design demo" data-lightbox-src="/assets/videos/planner-app-responsive-design.mp4" data-lightbox-webm="/assets/videos/planner-app-responsive-design.webm" data-lightbox-poster="/assets/videos/planner-app-responsive-design-poster.webp" data-lightbox-type="video" data-lightbox-alt="Planner app responsive design demo" data-lightbox-group="single-planner-app-responsive-design">
+      <div class="video-frame">
+    <button type="button" class="media-zoom-btn" aria-label="View Planner app responsive design demo larger">
+      <video class="zoomable-media" width="1600" height="938" poster="/assets/videos/planner-app-responsive-design-poster.webp" preload="none" autoplay loop muted playsinline tabindex="-1" aria-label="Planner app responsive design demo" data-lightbox-src="/assets/videos/planner-app-responsive-design.mp4" data-lightbox-webm="/assets/videos/planner-app-responsive-design.webm" data-lightbox-poster="/assets/videos/planner-app-responsive-design-poster.webp" data-lightbox-type="video" data-lightbox-alt="Planner app responsive design demo" data-lightbox-group="single-planner-app-responsive-design">
   <source src="/assets/videos/planner-app-responsive-design.webm" type="video/webm">
   <source src="/assets/videos/planner-app-responsive-design.mp4" type="video/mp4">
 </video>
-      </button>
+    </button>
+    <button type="button" class="video-toggle-btn" data-video-toggle aria-pressed="false" aria-label="Pause video: Planner app responsive design demo">Pause</button>
+  </div>
     </div>
   </div>
 </section>
@@ -217,12 +228,12 @@
 <section class="projects-carousel-section has-top-space">
   <h2 class="section-heading">More coding projects</h2>
   <scroll-carousel class="carousel projects-carousel is-coding">
-    <button type="button" class="carousel-btn carousel-prev" data-carousel-prev aria-label="Previous project" hidden>
+    <button type="button" class="carousel-btn carousel-prev" data-carousel-prev aria-label="Previous coding project" hidden>
       <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-left"></use></svg>
     </button>
     <div class="carousel-track projects-track" data-carousel-track>
       <a href="/projects/students-app/" class="project-card is-more-coding">
-        <div class="project-card-media">
+        <div class="project-card-media" aria-hidden="true">
           <img src="/assets/images/students-app-more-projects-1376x708.webp" alt="Students App" width="1376" height="708" class="project-card-img" loading="lazy" decoding="async">
         </div>
         <div class="project-card-meta">
@@ -234,7 +245,7 @@
         </div>
       </a>
       <a href="/projects/spreadsheet-prototype/" class="project-card is-more-coding">
-        <div class="project-card-media">
+        <div class="project-card-media" aria-hidden="true">
           <img src="/assets/images/spreadsheet-app-more-projects-1376x708.webp" alt="Spreadsheet Prototype App" width="1376" height="708" class="project-card-img" loading="lazy" decoding="async">
         </div>
         <div class="project-card-meta">
@@ -246,7 +257,7 @@
         </div>
       </a>
       <a href="/projects/weather-app/" class="project-card is-more-coding">
-        <div class="project-card-media">
+        <div class="project-card-media" aria-hidden="true">
           <img src="/assets/images/weather-app-more-projects-1376x708.webp" alt="Weather App" width="1376" height="708" class="project-card-img" loading="lazy" decoding="async">
         </div>
         <div class="project-card-meta">
@@ -258,7 +269,7 @@
         </div>
       </a>
     </div>
-    <button type="button" class="carousel-btn carousel-next" data-carousel-next aria-label="Next project" hidden>
+    <button type="button" class="carousel-btn carousel-next" data-carousel-next aria-label="Next coding project" hidden>
       <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-right"></use></svg>
     </button>
   </scroll-carousel>
@@ -291,7 +302,7 @@
         <span class="contact-pill-email-row">
           <a href="mailto:nadia@fasterlap.com" class="contact-strip-email">nadia@fasterlap.com</a>
           <copy-email data-email="nadia@fasterlap.com">
-            <button type="button" class="contact-strip-copy">
+            <button type="button" class="contact-strip-copy" aria-label="Copy email address">
               <span data-copy-label aria-live="polite">Copy</span>
             </button>
           </copy-email>
@@ -301,10 +312,12 @@
       <a href="https://www.linkedin.com/in/nadiaidris1/" target="_blank" rel="noopener noreferrer" class="contact-strip-btn">
         <span>View my LinkedIn</span>
         <svg class="new-window-icon" width="9" height="9" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-new-window"></use></svg>
+  <span class="sr-only"> (opens in a new tab)</span>
       </a>
       <a href="https://github.com/NadiaIdris" target="_blank" rel="noopener noreferrer" class="contact-strip-btn">
         <span>View my GitHub</span>
         <svg class="new-window-icon" width="9" height="9" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-new-window"></use></svg>
+  <span class="sr-only"> (opens in a new tab)</span>
       </a>
     </div>
   </div>
@@ -317,11 +330,12 @@
     <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close preview">
       <svg class="lightbox-close-icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-close"></use></svg>
     </button>
-    <button type="button" class="lightbox-nav lightbox-prev" data-lightbox-prev aria-label="Previous image" hidden>
+    <button type="button" class="lightbox-nav lightbox-prev" data-lightbox-prev aria-label="Previous item" hidden>
       <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-left"></use></svg>
     </button>
     <div class="lightbox-stage" data-lightbox-stage></div>
-    <button type="button" class="lightbox-nav lightbox-next" data-lightbox-next aria-label="Next image" hidden>
+    <p class="sr-only" data-lightbox-status aria-live="polite"></p>
+    <button type="button" class="lightbox-nav lightbox-next" data-lightbox-next aria-label="Next item" hidden>
       <svg class="arrow-icon" width="14" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-arrow-right"></use></svg>
     </button>
   </dialog>

@@ -37,6 +37,7 @@
     --color-yellow-solid: #eecc11;
     --color-yellow-lighter: #fcdb26;
     --color-yellow-faded: #726419;
+    --color-focus-ring: light-dark(#9a3e0b, #eecc11);
     --color-green: light-dark(#067b11, #4ade80);
     --color-btn-text: #303030;
     --color-highlight-text: #1b1c1e;

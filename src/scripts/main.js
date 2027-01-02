@@ -1,3 +1,4 @@
+import { reducedMotionQuery } from "./dom.js";
 import "./theme-toggle.js";
 import "./scroll-carousel.js";
 import "./image-lightbox.js";
@@ -5,41 +6,49 @@ import "./youtube-facade.js";
 import "./copy-email.js";
 import "./contact-pill.js";
 
-// Progressive hover enhancement for native Popover nav dropdowns (desktop mouse only).
-// Click, touch, Esc, and outside-click work natively via HTML popovertarget with 0 JS.
+// Progressive hover & keyboard-focus enhancement for native Popover nav dropdowns.
 for (const wrapper of document.querySelectorAll(".nav-dropdown-wrapper")) {
   const trigger = wrapper.querySelector("[popovertarget]");
   const popover = trigger && document.getElementById(trigger.getAttribute("popovertarget"));
   if (!trigger || !popover) continue;
 
   let closeTimer = 0;
-  const open = (e) => {
-    if (e.pointerType !== "mouse") return;
+  const isOpen = () => popover.matches(":popover-open");
+  const openOnHover = (event) => {
+    if (event.pointerType !== "mouse") return;
     clearTimeout(closeTimer);
-    if (!popover.matches(":popover-open")) popover.showPopover();
+    if (!isOpen()) popover.showPopover();
   };
-  const scheduleClose = (e) => {
-    if (e.pointerType !== "mouse") return;
+  const scheduleClose = (event) => {
+    if (event.pointerType !== "mouse") return;
     closeTimer = setTimeout(() => {
-      if (popover.matches(":popover-open")) popover.hidePopover();
+      if (isOpen()) popover.hidePopover();
     }, 120);
   };
 
-  trigger.addEventListener("pointerenter", open);
-  trigger.addEventListener("pointerleave", scheduleClose);
-  popover.addEventListener("pointerenter", open);
-  popover.addEventListener("pointerleave", scheduleClose);
+  for (const target of [trigger, popover]) {
+    target.addEventListener("pointerenter", openOnHover);
+    target.addEventListener("pointerleave", scheduleClose);
+  }
+  wrapper.addEventListener("focusout", (event) => {
+    if (!isOpen() || !event.relatedTarget) return;
+    if (!wrapper.contains(event.relatedTarget)) popover.hidePopover();
+  });
+  popover.addEventListener("toggle", (event) => {
+    trigger.setAttribute("aria-expanded", String(event.newState === "open"));
+  });
 }
 
+const rootDataset = document.documentElement.dataset;
 const logoLink = document.querySelector(".logo-link");
 const logoDots = logoLink ? [...logoLink.querySelectorAll(".logo-dot")] : [];
 if (logoLink && logoDots.length) {
-  const triggerLogoBounce = ({ restart = false } = {}) => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const replayLogoBounce = ({ restart = false } = {}) => {
+    if (reducedMotionQuery.matches) return;
     if (restart) {
-      delete document.documentElement.dataset.logoIntro;
+      delete rootDataset.logoIntro;
       for (const dot of logoDots) dot.classList.remove("is-bouncing");
-    } else if (document.documentElement.dataset.logoIntro) {
+    } else if (rootDataset.logoIntro) {
       return;
     }
     for (const dot of logoDots) {
@@ -53,43 +62,72 @@ if (logoLink && logoDots.length) {
   for (const dot of logoDots) {
     dot.addEventListener("animationend", () => {
       dot.classList.remove("is-bouncing");
-      delete document.documentElement.dataset.logoIntro;
+      delete rootDataset.logoIntro;
     });
   }
-
-  logoLink.addEventListener("pointerenter", (e) => {
-    if (e.pointerType !== "mouse") return;
-    triggerLogoBounce();
+  logoLink.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") replayLogoBounce();
   });
-
-  document.addEventListener("themechange", () => {
-    triggerLogoBounce({ restart: true });
-  });
+  document.addEventListener("themechange", () => replayLogoBounce({ restart: true }));
 }
 
-// Pause offscreen autoplay videos (and respect prefers-reduced-motion).
+// Keep keyboard-focused demo videos/images fully visible between sticky header and contact pill.
+const HEADER_CLEARANCE = 80;
+const BOTTOM_CLEARANCE = 84;
+document.addEventListener("focusin", (event) => {
+  const focusedBtn = event.target.closest?.(".media-zoom-btn, .video-toggle-btn");
+  if (!focusedBtn) return;
+  requestAnimationFrame(() => {
+    if (document.activeElement !== focusedBtn || !focusedBtn.matches(":focus-visible")) return;
+    const frame = focusedBtn.closest(".video-frame, .media-frame, .row-media") || focusedBtn;
+    const bounds = frame.getBoundingClientRect();
+    if (bounds.top < HEADER_CLEARANCE || bounds.bottom > innerHeight - BOTTOM_CLEARANCE) {
+      const fitsViewport = bounds.height <= innerHeight - HEADER_CLEARANCE - BOTTOM_CLEARANCE;
+      frame.scrollIntoView({
+        block: fitsViewport ? "center" : "start",
+        behavior: reducedMotionQuery.matches ? "auto" : "smooth",
+      });
+    }
+  });
+});
+
+// Pause offscreen autoplay videos, wire Pause/Play controls, and respect prefers-reduced-motion.
 const videos = [...document.querySelectorAll("video[autoplay]")];
 if (videos.length) {
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reducedMotion) {
-    for (const v of videos) {
-      v.removeAttribute("autoplay");
-      v.controls = true;
-      v.pause();
+  const setVideoPaused = (video, toggleBtn, paused) => {
+    if (paused) {
+      video.dataset.userPaused = "1";
+      video.pause();
+    } else {
+      delete video.dataset.userPaused;
+      video.play().catch(() => {});
     }
-  } else {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.play().catch(() => {});
-          } else {
-            entry.target.pause();
-          }
-        }
-      },
-      { threshold: 0.1 }
-    );
-    for (const v of videos) observer.observe(v);
+    if (!toggleBtn) return;
+    const action = paused ? "Play" : "Pause";
+    toggleBtn.textContent = action;
+    toggleBtn.setAttribute("aria-pressed", String(paused));
+    toggleBtn.setAttribute("aria-label", `${action} video: ${video.getAttribute("aria-label") || "demo"}`);
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target: video } of entries) {
+        if (isIntersecting && !video.dataset.userPaused) video.play().catch(() => {});
+        else video.pause();
+      }
+    },
+    { threshold: 0.1 }
+  );
+
+  for (const video of videos) {
+    const toggleBtn = video.closest(".video-frame")?.querySelector("[data-video-toggle]");
+    if (reducedMotionQuery.matches) {
+      video.removeAttribute("autoplay");
+      setVideoPaused(video, toggleBtn, true);
+    }
+    toggleBtn?.addEventListener("click", () => {
+      setVideoPaused(video, toggleBtn, !video.dataset.userPaused);
+    });
+    observer.observe(video);
   }
 }

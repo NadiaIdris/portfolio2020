@@ -39,7 +39,8 @@
           type="button"
           class="nav-link nav-trigger nav-trigger-code"
           popovertarget="code-dropdown"
-          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="code-dropdown"
         >Code<svg class="nav-chevron" width="10" height="10" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-chevron-down"></use></svg></button>
         <div id="code-dropdown" popover class="nav-popover nav-popover-code">
           <div class="nav-popover-arrow" aria-hidden="true"></div>
@@ -69,7 +70,8 @@
           type="button"
           class="nav-link nav-trigger nav-trigger-designs"
           popovertarget="designs-dropdown"
-          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="designs-dropdown"
         >Designs<svg class="nav-chevron" width="10" height="10" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-chevron-down"></use></svg></button>
         <div id="designs-dropdown" popover class="nav-popover nav-popover-designs">
           <div class="nav-popover-arrow" aria-hidden="true"></div>
@@ -119,8 +121,8 @@
         href="https://github.com/NadiaIdris/portfolio2020"
         target="_blank"
         rel="noopener noreferrer"
-        title="Nadia Idris GitHub page"
-        aria-label="Nadia Idris GitHub repository"
+        title="Nadia Idris portfolio GitHub repository"
+        aria-label="Nadia Idris portfolio GitHub repository"
         class="nav-github-link"
       >
         <svg class="github-logo" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-github"></use></svg>
@@ -128,17 +130,19 @@
     </div>
   </div>
 </header>
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <section class="hero-banner about-banner">
   <h1 class="hero-title about-title">I believe engineering is in service of delivering great experiences</h1>
   <div class="hero-actions-mobile-only">
     <a href="https://www.linkedin.com/in/nadiaidris1/" target="_blank" rel="noopener noreferrer" class="try-app-button">
   <span>View my LinkedIn profile</span>
   <svg class="new-window-icon" width="10" height="10" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-new-window"></use></svg>
+  <span class="sr-only"> (opens in a new tab)</span>
 </a>
     <a href="https://github.com/NadiaIdris" target="_blank" rel="noopener noreferrer" class="try-app-button">
   <span>View my GitHub page</span>
   <svg class="new-window-icon" width="10" height="10" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-new-window"></use></svg>
+  <span class="sr-only"> (opens in a new tab)</span>
 </a>
   </div>
 </section>
@@ -243,7 +247,7 @@
         <span class="contact-pill-email-row">
           <a href="mailto:nadia@fasterlap.com" class="contact-strip-email">nadia@fasterlap.com</a>
           <copy-email data-email="nadia@fasterlap.com">
-            <button type="button" class="contact-strip-copy">
+            <button type="button" class="contact-strip-copy" aria-label="Copy email address">
               <span data-copy-label aria-live="polite">Copy</span>
             </button>
           </copy-email>
@@ -253,10 +257,12 @@
       <a href="https://www.linkedin.com/in/nadiaidris1/" target="_blank" rel="noopener noreferrer" class="contact-strip-btn">
         <span>View my LinkedIn</span>
         <svg class="new-window-icon" width="9" height="9" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-new-window"></use></svg>
+  <span class="sr-only"> (opens in a new tab)</span>
       </a>
       <a href="https://github.com/NadiaIdris" target="_blank" rel="noopener noreferrer" class="contact-strip-btn">
         <span>View my GitHub</span>
         <svg class="new-window-icon" width="9" height="9" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#icon-new-window"></use></svg>
+  <span class="sr-only"> (opens in a new tab)</span>
       </a>
     </div>
   </div>

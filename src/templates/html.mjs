@@ -22,6 +22,10 @@ export function icon(id, { className = "", width, height, label } = {}) {
   return `<svg${cls}${w}${h}${a11y} focusable="false"><use href="/assets/icons/sprite.svg#${escapeHtml(id)}"></use></svg>`;
 }
 
+export function renderNewTabHint(size = 10) {
+  return `${icon("icon-new-window", { className: "new-window-icon", width: size, height: size })}\n  <span class="sr-only"> (opens in a new tab)</span>`;
+}
+
 export function renderImage(
   slug,
   alt,
@@ -73,10 +77,14 @@ export function renderVideo(
     ? ` data-lightbox-src="${entry.mp4}" data-lightbox-webm="${entry.webm}" data-lightbox-poster="${entry.poster}" data-lightbox-type="video" data-lightbox-alt="${escapeHtml(alt)}" data-lightbox-group="${escapeHtml(lightboxGroup)}"`
     : "";
 
-  return `<video${cls} width="${entry.width}" height="${entry.height}" poster="${entry.poster}" preload="none"${playAttrs} aria-label="${escapeHtml(alt)}"${lbAttrs}>
+  return `<video${cls} width="${entry.width}" height="${entry.height}" poster="${entry.poster}" preload="none"${playAttrs} tabindex="-1" aria-label="${escapeHtml(alt)}"${lbAttrs}>
   <source src="${entry.webm}" type="video/webm">
   <source src="${entry.mp4}" type="video/mp4">
 </video>`;
+}
+
+export function isVideoMedia(slug) {
+  return MEDIA[slug]?.type === "video";
 }
 
 export function renderMedia(slug, alt, opts = {}) {

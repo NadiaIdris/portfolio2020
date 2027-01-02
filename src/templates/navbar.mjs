@@ -15,6 +15,25 @@ function renderDropdownItems(items, currentPath) {
     .join("\n");
 }
 
+function renderNavDropdown({ id, key, label, items, isSelected, dropdownClass = "", currentPath }) {
+  const menuClass = ["dropdown", dropdownClass].filter(Boolean).join(" ");
+  return `<div class="nav-dropdown-wrapper">
+        <button
+          type="button"
+          class="nav-link nav-trigger nav-trigger-${key}${isSelected ? " nav-selected" : ""}"
+          popovertarget="${id}"
+          aria-expanded="false"
+          aria-controls="${id}"
+        >${escapeHtml(label)}${icon("icon-chevron-down", { className: "nav-chevron", width: 10, height: 10 })}</button>
+        <div id="${id}" popover class="nav-popover nav-popover-${key}">
+          <div class="nav-popover-arrow" aria-hidden="true"></div>
+          <div class="${menuClass}">
+            ${renderDropdownItems(items, currentPath)}
+          </div>
+        </div>
+      </div>`;
+}
+
 export function renderNavbar(currentPath) {
   const isHome = currentPath === "/";
   const isAbout = currentPath === "/about/";
@@ -38,35 +57,24 @@ export function renderNavbar(currentPath) {
     <nav class="site-nav" aria-label="Primary">
       <a href="/" class="nav-link${isHome ? " nav-selected" : ""}"${isHome ? ' aria-current="page"' : ""}>Home</a>
 
-      <div class="nav-dropdown-wrapper">
-        <button
-          type="button"
-          class="nav-link nav-trigger nav-trigger-code${isCode ? " nav-selected" : ""}"
-          popovertarget="code-dropdown"
-          aria-haspopup="menu"
-        >Code${icon("icon-chevron-down", { className: "nav-chevron", width: 10, height: 10 })}</button>
-        <div id="code-dropdown" popover class="nav-popover nav-popover-code">
-          <div class="nav-popover-arrow" aria-hidden="true"></div>
-          <div class="dropdown code-dropdown-width">
-            ${renderDropdownItems(SITE.codeNav, currentPath)}
-          </div>
-        </div>
-      </div>
+      ${renderNavDropdown({
+        id: "code-dropdown",
+        key: "code",
+        label: "Code",
+        items: SITE.codeNav,
+        isSelected: isCode,
+        dropdownClass: "code-dropdown-width",
+        currentPath,
+      })}
 
-      <div class="nav-dropdown-wrapper">
-        <button
-          type="button"
-          class="nav-link nav-trigger nav-trigger-designs${isDesign ? " nav-selected" : ""}"
-          popovertarget="designs-dropdown"
-          aria-haspopup="menu"
-        >Designs${icon("icon-chevron-down", { className: "nav-chevron", width: 10, height: 10 })}</button>
-        <div id="designs-dropdown" popover class="nav-popover nav-popover-designs">
-          <div class="nav-popover-arrow" aria-hidden="true"></div>
-          <div class="dropdown">
-            ${renderDropdownItems(SITE.designNav, currentPath)}
-          </div>
-        </div>
-      </div>
+      ${renderNavDropdown({
+        id: "designs-dropdown",
+        key: "designs",
+        label: "Designs",
+        items: SITE.designNav,
+        isSelected: isDesign,
+        currentPath,
+      })}
 
       <a href="/about/" class="nav-link${isAbout ? " nav-selected" : ""}"${isAbout ? ' aria-current="page"' : ""}>About</a>
     </nav>
@@ -89,8 +97,8 @@ export function renderNavbar(currentPath) {
         href="${SITE.repoUrl}"
         target="_blank"
         rel="noopener noreferrer"
-        title="Nadia Idris GitHub page"
-        aria-label="Nadia Idris GitHub repository"
+        title="Nadia Idris portfolio GitHub repository"
+        aria-label="Nadia Idris portfolio GitHub repository"
         class="nav-github-link"
       >
         ${icon("icon-github", { className: "github-logo", width: 24, height: 24 })}

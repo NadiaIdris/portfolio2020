@@ -5,29 +5,30 @@
     inset-block-start: 0;
     z-index: 20;
     background-color: var(--color-bg);
-    height: var(--app-bar-height);
+    min-height: var(--app-bar-height);
   }
 
   .site-header-inner {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
     max-width: var(--max-app-width);
     margin-inline: auto;
-    height: 100%;
+    min-height: var(--app-bar-height);
     padding-inline: var(--page-padding);
+
+    @media (max-width: 360px) {
+      display: flex;
+      justify-content: space-between;
+    }
   }
 
   .logo-link {
+    justify-self: start;
     display: inline-flex;
     align-items: center;
-    min-width: 86px;
     color: var(--color-logo-n);
     text-decoration: none;
-
-    @media (max-width: 500px) {
-      min-width: auto;
-    }
   }
 
   .logo {
@@ -186,17 +187,11 @@
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    :root[data-logo-intro] .logo-dot,
-    .logo-dot.is-bouncing {
-      animation: none;
-    }
-  }
-
   .site-nav {
+    justify-self: center;
+    align-self: stretch;
     display: flex;
     align-items: stretch;
-    height: 100%;
     font-size: 0.9rem;
     margin-inline: 5px;
     gap: 2px;
@@ -220,6 +215,10 @@
     &:hover,
     &:focus-visible {
       border-block-end-color: var(--color-yellow);
+    }
+
+    &:focus-visible {
+      outline-offset: -2px;
     }
 
     &.nav-selected {
@@ -436,15 +435,11 @@
   }
 
   .nav-actions {
+    justify-self: end;
     display: flex;
     align-items: center;
     justify-content: flex-end;
     gap: 20px;
-    min-width: 86px;
-
-    @media (max-width: 460px) {
-      min-width: auto;
-    }
   }
 
   theme-toggle {
@@ -477,6 +472,12 @@
     border-radius: 999px;
     background-color: #cccccc;
     transition: background-color 0.2s;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -12px -1px;
+    }
 
     &[aria-checked="true"] {
       background-color: var(--color-yellow-faded);
@@ -536,11 +537,15 @@
   .footer-icons {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-block: 11px 24px;
+    gap: 0;
+    margin-block: 5px 18px;
 
     a {
-      display: inline-flex;
+      display: inline-grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
       color: var(--color-social-icon);
       transition: opacity var(--hover-transition);
 
@@ -561,7 +566,7 @@
     inset-block-end: 18px;
     inset-inline-start: 20px;
     min-width: 44px;
-    height: 44px;
+    min-height: 44px;
     max-width: calc(100vw - 40px);
     z-index: 15;
     display: inline-flex;
@@ -590,13 +595,6 @@
       &:hover {
         border-color: var(--color-yellow);
         transform: scale(1.06);
-      }
-    }
-
-    @media (max-width: 560px) {
-      &:not([data-collapsed]) {
-        height: auto;
-        min-height: 44px;
       }
     }
   }
@@ -717,16 +715,24 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    :root[data-logo-intro] .logo-dot,
+    .logo-dot.is-bouncing,
+    .contact-pill[data-collapsed]:hover .contact-pill-wave {
+      animation: none;
+    }
+
+    .nav-popover,
+    .nav-popover-arrow,
+    .dropdown,
+    .nav-chevron,
+    .theme-switch,
+    .theme-switch-thumb,
     .contact-pill,
     .contact-pill-content,
     .contact-pill-inner,
     .contact-pill-fab {
       transition-duration: 0.01ms;
       transition-delay: 0ms;
-    }
-
-    .contact-pill[data-collapsed]:hover .contact-pill-wave {
-      animation: none;
     }
   }
 
@@ -843,6 +849,18 @@
     &:hover {
       background-color: var(--color-dropdown-hover);
       color: var(--color-text-strong);
+    }
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .theme-switch,
+    .theme-switch-thumb,
+    .contact-strip-btn {
+      border: 1px solid ButtonText;
     }
   }
 }

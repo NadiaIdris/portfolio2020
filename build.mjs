@@ -26,6 +26,7 @@ async function writePage(routePath, html) {
 }
 
 const JS_FILES = [
+  "src/scripts/dom.js",
   "src/scripts/theme-toggle.js",
   "src/scripts/scroll-carousel.js",
   "src/scripts/image-lightbox.js",
@@ -47,7 +48,8 @@ function minifyCss(css) {
 
 function stripJsImportsAndComments(js) {
   return js
-    .replace(/^\s*import\s+["']\.\/[^"']+["'];\s*$/gm, "")
+    .replace(/^\s*import\s+(?:[^"']+\s+from\s+)?["']\.\/[^"']+["'];\s*$/gm, "")
+    .replace(/^\s*export\s+(?=(?:const|let|var|function|class)\b)/gm, "")
     .replace(/^\s*\/\/.*$/gm, "")
     .replace(/^\s+/gm, "")
     .replace(/\n{2,}/g, "\n")
@@ -66,11 +68,15 @@ async function buildCss() {
   await writeFile(path.join(DOCS, "assets/styles.css"), combined, "utf8");
 }
 
-async function buildJs() {
+export async function bundleJs() {
   const parts = await Promise.all(
     JS_FILES.map((file) => readFile(path.join(ROOT, file), "utf8"))
   );
-  const combined = parts.map(stripJsImportsAndComments).join("\n") + "\n";
+  return parts.map(stripJsImportsAndComments).join("\n") + "\n";
+}
+
+async function buildJs() {
+  const combined = await bundleJs();
   await mkdir(path.join(DOCS, "assets/scripts"), { recursive: true });
   await writeFile(path.join(DOCS, "assets/scripts/main.js"), combined, "utf8");
 }

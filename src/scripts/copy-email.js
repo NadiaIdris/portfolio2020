@@ -1,36 +1,39 @@
-class CopyEmail extends HTMLElement {
+import { BaseElement } from "./dom.js";
+
+class CopyEmail extends BaseElement {
   connectedCallback() {
-    const btn = this.querySelector("button");
-    const label = this.querySelector("[data-copy-label]");
-    if (!btn || !label) return;
+    const copyBtn = this.query("button");
+    const label = this.query("[data-copy-label]");
+    if (!copyBtn || !label) return;
 
-    const fallback = label.textContent;
-    this.timer = 0;
-    this.btn = btn;
+    const defaultText = label.textContent;
+    this.resetTimer = 0;
 
-    this.onClick = async () => {
-      const { email } = this.dataset;
-      if (!email) return;
-      try {
-        await navigator.clipboard.writeText(email);
-        label.textContent = "Copied!";
-        btn.dataset.copied = "true";
-        clearTimeout(this.timer);
-        this.timer = setTimeout(() => {
-          label.textContent = fallback;
-          delete btn.dataset.copied;
-        }, 2000);
-      } catch {
-        location.href = `mailto:${email}`;
-      }
-    };
-
-    btn.addEventListener("click", this.onClick);
+    copyBtn.addEventListener(
+      "click",
+      async () => {
+        const { email } = this.dataset;
+        if (!email) return;
+        try {
+          await navigator.clipboard.writeText(email);
+          label.textContent = "Copied!";
+          copyBtn.dataset.copied = "true";
+          clearTimeout(this.resetTimer);
+          this.resetTimer = setTimeout(() => {
+            label.textContent = defaultText;
+            delete copyBtn.dataset.copied;
+          }, 2000);
+        } catch {
+          location.href = `mailto:${email}`;
+        }
+      },
+      this.connectListeners()
+    );
   }
 
   disconnectedCallback() {
-    this.btn?.removeEventListener("click", this.onClick);
-    clearTimeout(this.timer);
+    super.disconnectedCallback();
+    clearTimeout(this.resetTimer);
   }
 }
 

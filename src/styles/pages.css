@@ -31,6 +31,11 @@
       color: var(--color-highlight-text);
       -webkit-text-fill-color: var(--color-highlight-text);
     }
+
+    @media (forced-colors: active) {
+      background-image: none;
+      color: CanvasText;
+    }
   }
 
   .home-hero-title {
@@ -533,6 +538,12 @@
   }
 
   /* Mobile & Web Galleries */
+  .gallery-track {
+    padding-inline: 6px;
+    margin-inline: -6px;
+    scroll-padding-inline: 6px;
+  }
+
   .gallery-section {
     @media (max-width: 800px) {
       padding-inline: 0;
@@ -543,6 +554,7 @@
 
       .gallery-track {
         padding-inline: var(--page-padding);
+        margin-inline: 0;
         scroll-padding-inline: var(--page-padding);
       }
     }

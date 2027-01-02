@@ -88,6 +88,8 @@
   .carousel-track {
     display: flex;
     gap: 25px;
+    padding-block: 6px;
+    margin-block-start: -6px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
@@ -305,6 +307,40 @@
     width: auto;
   }
 
+  .video-frame {
+    position: relative;
+    width: 100%;
+  }
+
+  .is-mobile-frame .video-frame,
+  .row-media .video-frame {
+    width: auto;
+  }
+
+  .video-toggle-btn {
+    position: absolute;
+    inset-block-end: 10px;
+    inset-inline-end: 10px;
+    z-index: 2;
+    min-height: 28px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(23, 27, 34, 0.85);
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1;
+    transition: background-color var(--hover-transition), color var(--hover-transition);
+
+    &:hover,
+    &:focus-visible {
+      background: var(--color-yellow-solid);
+      color: var(--color-btn-text);
+      border-color: var(--color-yellow-solid);
+    }
+  }
+
   .zoomable-media {
     cursor: url("/assets/icons/zoom.svg") 11 11, zoom-in;
   }
@@ -436,6 +472,11 @@
     border-radius: var(--border-radius);
     overflow: hidden;
     background: #000000;
+
+    &:has(.youtube-facade-link:focus-visible) {
+      outline: 2px solid var(--color-focus-ring);
+      outline-offset: 2px;
+    }
   }
 
   .youtube-facade-link {
@@ -443,6 +484,10 @@
     position: relative;
     width: 100%;
     height: 100%;
+
+    &:focus-visible {
+      outline: none;
+    }
   }
 
   .youtube-facade-thumb {
@@ -490,5 +535,34 @@
     width: 100%;
     height: 100%;
     border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .carousel-track {
+      scroll-behavior: auto;
+    }
+
+    .project-card:hover .project-card-img,
+    .youtube-facade-link:hover .youtube-facade-thumb {
+      transform: none;
+    }
+
+    .lightbox-dialog,
+    .lightbox-dialog::backdrop,
+    .carousel-btn,
+    .project-card-img,
+    .youtube-facade-thumb {
+      transition-duration: 0.01ms;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .try-app-button,
+    .carousel-btn,
+    .lightbox-nav,
+    .lightbox-close,
+    .youtube-play-btn {
+      border: 1px solid ButtonText;
+    }
   }
 }
